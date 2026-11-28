@@ -558,7 +558,7 @@ class BDP_Demon : BDP_Actor Replaces Demon
 		TNT1 A 0 A_NoBlocking();
 		TNT1 A 0 A_FaceTarget();
 		SAGB ABCEFGHIJ 5;
-		SAGB J -1;
+		SAGB J -1 A_CorpseState();
 		Stop;
 	Death.CorpseGibbed:
 		GIBS Z -1 A_XScream();
