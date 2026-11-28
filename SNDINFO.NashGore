@@ -4,16 +4,7 @@
 //
 //===========================================================================
 
-nashgore/bloodsplash1 "sounds/nashgore/blood splash 01.ogg"
-nashgore/bloodsplash2 "sounds/nashgore/blood splash 02.ogg"
-nashgore/bloodsplash3 "sounds/nashgore/blood splash 03.ogg"
-
-$random nashgore/bloodsplash
-{
-	nashgore/bloodsplash1
-	nashgore/bloodsplash2
-	nashgore/bloodsplash3
-}
+nashgore/bloodsplash "sounds/gore/new/LILDRIP.ogg"
 
 $limit nashgore/bloodsplash 2
 $volume nashgore/bloodsplash 0.3
@@ -24,14 +15,7 @@ $volume nashgore/bloodsplash 0.3
 //
 //===========================================================================
 
-nashgore/blooddrop01 "sounds/nashgore/blood drop 01.ogg"
-nashgore/blooddrop02 "sounds/nashgore/blood drop 02.ogg"
-
-$random nashgore/blooddrop
-{
-	nashgore/blooddrop01
-	nashgore/blooddrop02
-}
+nashgore/blooddrop "sounds/gore/new/LILDRIP.ogg"
 
 $volume nashgore/blooddrop 0.25
 $limit nashgore/blooddrop 2
@@ -42,13 +26,19 @@ $limit nashgore/blooddrop 2
 //
 //===========================================================================
 
-nashgore/gibsmall01 "sounds/nashgore/gib small 01.ogg"
-nashgore/gibsmall02 "sounds/nashgore/gib small 02.ogg"
+nashgore/gibsmall01 "sounds/gore/new/MIDDRIP1.ogg"
+nashgore/gibsmall02 "sounds/gore/new/MIDDRIP2.ogg"
+nashgore/gibsmall03 "sounds/gore/new/MIDDRIP3.ogg"
+nashgore/gibsmall04 "sounds/gore/new/MIDDRIP4.ogg"
+nashgore/gibsmall05 "sounds/gore/new/MIDDRIP5.ogg"
 
 $random nashgore/gibsmall
 {
 	nashgore/gibsmall01
 	nashgore/gibsmall02
+	nashgore/gibsmall03
+	nashgore/gibsmall04
+	nashgore/gibsmall05
 }
 
 $volume nashgore/gibsmall 0.44;
@@ -59,16 +49,7 @@ $volume nashgore/gibsmall 0.44;
 //
 //===========================================================================
 
-nashgore/xdeath01 "sounds/nashgore/xdeath 01.ogg"
-nashgore/xdeath02 "sounds/nashgore/xdeath 02.ogg"
-nashgore/xdeath03 "sounds/nashgore/xdeath 03.ogg"
-
-$random nashgore/xdeath
-{
-	nashgore/xdeath01
-	nashgore/xdeath02
-	nashgore/xdeath03
-}
+nashgore/xdeath "sounds/gore/new/HEROSLOP.ogg"
 
 $limit nashgore/xdeath 3
 
@@ -78,15 +59,19 @@ $limit nashgore/xdeath 3
 //
 //===========================================================================
 
-nashgore/gibbounce01 "sounds/nashgore/gib bounce 01.ogg"
-nashgore/gibbounce02 "sounds/nashgore/gib bounce 02.ogg"
-nashgore/gibbounce03 "sounds/nashgore/gib bounce 03.ogg"
+nashgore/gibbounce01 "sounds/gore/new/BIGDRIP1.ogg"
+nashgore/gibbounce02 "sounds/gore/new/BIGDRIP2.ogg"
+nashgore/gibbounce03 "sounds/gore/new/BIGDRIP3.ogg"
+nashgore/gibbounce04 "sounds/gore/new/BIGDRIP4.ogg"
+nashgore/gibbounce05 "sounds/gore/new/BIGDRIP5.ogg"
 
 $random nashgore/gibbounce
 {
 	nashgore/gibbounce01
 	nashgore/gibbounce02
 	nashgore/gibbounce03
+	nashgore/gibbounce04
+	nashgore/gibbounce05
 }
 
 $volume nashgore/gibbounce 0.225
