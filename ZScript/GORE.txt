@@ -55,7 +55,7 @@ extend class BDP_Actor
 		if(sufferDeath != 'None' && health - ApplyDamageFactor(mod, damage) < 1)
 		{
 			mod = sufferDeath;
-			sufferdeath == '';
+			sufferdeath = '';
 			bNOPAIN = default.bNOPAIN;
 			bNOTARGET = default.bNOTARGET;
 		}
@@ -63,11 +63,21 @@ extend class BDP_Actor
 		return damage;
 	}
 	
+	override void OnRevive()
+	{
+		sufferDeath = '';
+		bNOPAIN = default.bNOPAIN;
+		bNOTARGET = default.bNOTARGET;
+		bISMONSTER = default.bISMONSTER;
+		bCOUNTKILL = default.bCOUNTKILL;
+	}
+	
 	void A_SufferState(name nextState, int bodyHealth = 50)
 	{
 		sufferDeath = nextState;
 		health = bodyHealth;
 		height = default.height;
+		bCOUNTKILL = false;
 		bSHOOTABLE = true;
 		bNOPAIN = true;
 	}
@@ -79,11 +89,13 @@ extend class BDP_Actor
 		health = 0;
 		bNOPAIN = default.bNOPAIN;
 		bNOTARGET = default.bNOTARGET;
+		bISMONSTER = default.bISMONSTER;
 	}
 	
 	void A_CorpseState(int bodyHealth = 50)
 	{
 		A_SufferState('CorpseGibbed', bodyHealth);
+		bISMONSTER = false;
 	}
 }
 
