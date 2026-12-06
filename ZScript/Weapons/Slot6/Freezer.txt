@@ -113,7 +113,7 @@ class BDP_FreezerBeam : BDP_Weapon
 		{
 			Double AccurateAngle, AccuratePitch;
 			[AccurateAngle, AccuratePitch] = AnglePitchCalculator(0, -18);
-			A_RailAttack(15, 0, 0, 0, "blue", RGF_SILENT | RGF_CENTERZ | RGF_FULLBRIGHT | RGF_EXPLICITANGLE, 0, "BulletPuff", 0, AccuratePitch, 9804, 1, 32.0, 0, "CryoTracer");
+			A_RailAttack(15, 0, 0, 0, "blue", RGF_SILENT | RGF_CENTERZ | RGF_FULLBRIGHT | RGF_EXPLICITANGLE, 0, "CryoPuff", 0, AccuratePitch, 9804, 1, 32.0, 0, "CryoTracer");
 			A_FlashOverlay();
 			A_WeaponOffset(random(1,-1),32+random(-1,1));
 			A_WeaponRecoil(1);
@@ -129,7 +129,7 @@ class BDP_FreezerBeam : BDP_Weapon
 		{
 			Double AccurateAngle, AccuratePitch;
 			[AccurateAngle, AccuratePitch] = AnglePitchCalculator(0, -18);
-			A_RailAttack(15, 0, 0, 0, "blue", RGF_SILENT | RGF_CENTERZ | RGF_FULLBRIGHT | RGF_EXPLICITANGLE, 0, "BulletPuff", 0, AccuratePitch, 9804, 1, 32.0, 0, "CryoTracer");
+			A_RailAttack(15, 0, 0, 0, "blue", RGF_SILENT | RGF_CENTERZ | RGF_FULLBRIGHT | RGF_EXPLICITANGLE, 0, "CryoPuff", 0, AccuratePitch, 9804, 1, 32.0, 0, "CryoTracer");
 			A_WeaponOffset(random(1,-1),32+random(-1,1));
 			A_StopSound(6);
 			A_AlertMonstersDX();
