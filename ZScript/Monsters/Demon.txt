@@ -294,7 +294,7 @@ class BDP_Demon : BDP_Actor Replaces Demon
 		SARG L 4 A_NoBlocking();
 		SARG M 4;
 		//TNT1 A 0 A_SpawnItem ("DeadDemon1", 1);
-		SARG N -1 A_CorpseState();
+		SARG N -1;
 		Stop;
 	DeathRemoveArm:
 		SAAR A 8;
@@ -302,13 +302,11 @@ class BDP_Demon : BDP_Actor Replaces Demon
 		TNT1 A 0 A_Jump(32, "Collapse");
 		SAAR J 1 A_SufferState("SufferDeath");
 		TNT1 A 0 A_Pain();
-		SAAR JJJJ 4;
-		TNT1 A 0 A_Jump(128, "LastStand");
-		SAAR JJJJ 4;
+		SAAR JJJJJJJJ 4 A_Jump(8, "LastStand");
 		TNT1 A 0 A_Pain();
-		SAAR JJJJJJJJ 4;
+		SAAR JJJJJJJJ 4 A_Jump(8, "LastStand");
 		TNT1 A 0 A_Pain();
-		SAAR JJJ 4;
+		SAAR JJJ 4 A_Jump(8, "LastStand");
 		Goto Collapse;
 	Collapse:
 		TNT1 A 0
@@ -318,7 +316,7 @@ class BDP_Demon : BDP_Actor Replaces Demon
 			A_ResetSuffer();
 		}
 		SAAR BCDEF 5;
-		SAAR F -1 A_CorpseState();
+		SAAR F -1;
 		Stop;
 	Death.SufferDeath:
 		TNT1 A 0 A_FaceTarget();
@@ -327,7 +325,7 @@ class BDP_Demon : BDP_Actor Replaces Demon
 		TNT1 A 0 A_Scream(); 
 		TNT1 A 0 A_SpawnItem ("HealthPlusFatalityBonus");
 		SAAR HHHHHHHHH 2;
-		SAAR I -1 A_CorpseState();
+		SAAR I -1;
 		Stop;
 	LastStand:
 		TNT1 A 0 A_LastStand();
@@ -339,7 +337,7 @@ class BDP_Demon : BDP_Actor Replaces Demon
 		S2RG L 4 A_NoBlocking();
 		S2RG M 4;
 		//TNT1 A 0 A_SpawnItem ("DeadDemon1Left", 1);
-		S2RG N -1 A_CorpseState();
+		S2RG N -1;
 		Stop;
 	CleanDeath:
 		TNT1 A 0;
@@ -350,7 +348,7 @@ class BDP_Demon : BDP_Actor Replaces Demon
 		SARG L 4 A_NoBlocking();
 		SARG M 4;
 		//TNT1 A 0 A_SpawnItem ("DeadDemon1", 1);
-		SARG N -1 A_CorpseState();
+		SARG N -1;
 		Stop;
 	Death.Kick:
 	Death.Melee:
@@ -371,7 +369,7 @@ class BDP_Demon : BDP_Actor Replaces Demon
 		TNT1 A 0 A_PlaySound("misc/xdeath4");//A_Scream 
 		SARH GGGGGG 2;
 		//TNT1 A 0 A_SpawnItem("DeadDemonNoHead2");
-		SARH H -1 A_CorpseState();
+		SARH H -1;
 		Stop;
 	Death.Strong:
 		TNT1 A 0;
@@ -385,7 +383,7 @@ class BDP_Demon : BDP_Actor Replaces Demon
 		TNT1 A 0 A_Scream();
 		SARH CCCCCC 2;
 		//TNT1 A 0 A_SpawnItem("DeadDemonNoHead");
-		SARH D -1 A_CorpseState();
+		SARH D -1;
 		Stop;
 	Death.Saw:
 		TNT1 A 0;
@@ -395,7 +393,7 @@ class BDP_Demon : BDP_Actor Replaces Demon
 		SARG Q 4 A_NoBlocking();
 		SARG RRSSTT 2;
 		//TNT1 A 0 A_SpawnItem ("DeadDemonHalf");
-		SARG T -1 A_CorpseState();
+		SARG T -1;
 		Stop;
 	Death.Cut:
 		TNT1 A 0 A_Scream();
@@ -403,7 +401,7 @@ class BDP_Demon : BDP_Actor Replaces Demon
 		TNT1 A 0 A_Jump(128, "Death.Cut2");
 		SARC AAABBBCCCDDD 3;
 		//SARC D 0 A_SpawnItem("DeadDemonHalf23");
-		SARC D -1 A_CorpseState();
+		SARC D -1;
 		Stop;
 	Death.Cut2:
 		TNT1 A 0 A_Scream();
@@ -412,7 +410,7 @@ class BDP_Demon : BDP_Actor Replaces Demon
 		TNT1 A 0 A_Scream();
 		SARH CCCCCC 2;
 		//TNT1 A 0 A_SpawnItem("DeadDemonNoHead");
-		SARH D -1 A_CorpseState();
+		SARH D -1;
 		Stop;
 	Death.BlackHole:
 		TNT1 A 0 A_stop();
@@ -433,7 +431,7 @@ class BDP_Demon : BDP_Actor Replaces Demon
 		TNT1 A 0 A_NoBlocking();
 		SARC AAABBBCCCDDD 3;
 		//SARC D 0 A_SpawnItem("DeadDemonHalf23");
-		SARC D -1 A_CorpseState();
+		SARC D -1;
 		Stop;
 	Death.SuperPunch:
 	Death.ExtremePunches:
@@ -454,7 +452,7 @@ class BDP_Demon : BDP_Actor Replaces Demon
 		TNT1 A 0 A_NoBlocking();
 		TNT1 A 0 A_Scream();
 		POSL ABCDE 6;
-		POSL F -1 A_CorpseState();
+		POSL F -1;
 		Stop;
 	HeavyPunchRight:
 		TNT1 A 0;
@@ -558,10 +556,7 @@ class BDP_Demon : BDP_Actor Replaces Demon
 		TNT1 A 0 A_NoBlocking();
 		TNT1 A 0 A_FaceTarget();
 		SAGB ABCEFGHIJ 5;
-		SAGB J -1 A_CorpseState();
-		Stop;
-	Death.CorpseGibbed:
-		GIBS Z -1 A_XScream();
+		SAGB J -1;
 		Stop;
 	Death.ExplosiveImpact:
 		TNT1 A 0 A_ChangeFLag("NODROPOFF", 0);
@@ -714,7 +709,7 @@ extend class BDP_Demon
 		TNT1 A 0 A_Scream();
 		SAAR HHHHHHHHH 2;
 		//SAAR I 0 A_SpawnItem("DeadDemonSAARI");
-		SAAR I -1 A_CorpseState();
+		SAAR I -1;
 		Stop;
 	Death.NoArm:
 	Death.Kick.NoArm:
@@ -722,7 +717,7 @@ extend class BDP_Demon
 		TNT1 A 0 A_NoBlocking();
 		SAAR BCDEF 5;
 		//TNT1 A 0 A_SpawnItem ("DeadDemonNoArm", 5);
-		SAAR F -1 A_CorpseState();
+		SAAR F -1;
 		Stop;
 	Death.Saw.NoArm:
 		TNT1 A 0;
@@ -731,7 +726,7 @@ extend class BDP_Demon
 		SARG Q 4 A_NoBlocking();
 		SARG RRSSTT 2;
 		//TNT1 A 0 A_SpawnItem ("DeadDemonHalf");
-		SARG T -1 A_CorpseState();
+		SARG T -1;
 		Stop;
 	}
 }
