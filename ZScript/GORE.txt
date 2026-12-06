@@ -259,38 +259,6 @@ class BDP_BaseGib : NashGoreGibs
 	}
 }
 
-class BDP_ShootableGib : BDP_BaseGib
-{
-	Default
-	{
-		Height 10;
-		Radius 10;
-		Health 10;
-		Mass 200;
-		+DONTTHRUST
-	}
-	States
-	{
-	Death:
-		"####" A 0 A_JumpIf(health <= 0,"RealDeath");
-		"####" A 0 {
-			bSHOOTABLE = true;
-			bMISSILE = false;
-			A_ChangeLinkFlags(false,false);
-		}
-		Goto Super::Death;
-	RealDeath:
-		TNT1 A 0 A_StartSound("misc/xdeath5");
-		Stop;
-	}
-	
-	action void A_SpawnSubGibs(string toSpawn, double x, double y, double z)
-	{
-		let [a, b] = A_SpawnItemEx(toSpawn,xvel:x * frandom(0.9,1.1),yvel:(bSPRITEFLIP ? -y : y) * frandom(0.9,1.1),zvel:z * frandom(0.9,1.1));
-		b.bSPRITEFLIP = bSPRITEFLIP;
-	}
-}
-
 class BDP_BrainGib : BDP_BaseGib
 {
 	Default
@@ -345,22 +313,13 @@ class BDP_EyeGib : BDP_BaseGib
 	}
 }
 
-class BDP_HumanArmGib : BDP_ShootableGib
+class BDP_HumanArmGib : BDP_BaseGib
 {
 	States
 	{
 	Spawn:
 		XARM A 0;
 		Goto SpawnLoop;
-	RealDeath:
-		TNT1 A -1
-		{
-			A_StartSound("misc/xdeath5");
-			A_FaceTarget();
-			A_SpawnSubGibs("BDP_HumanHandGib",1,-2,2);
-			A_SpawnSubGibs("BDP_HumanForearmGib",1,2,2);
-		}
-		Stop;
 	}
 }
 
@@ -384,22 +343,13 @@ class BDP_HumanHandGib : BDP_BaseGib
 	}
 }
 
-class BDP_ZombiemanLegGib : BDP_ShootableGib
+class BDP_ZombiemanLegGib : BDP_BaseGib
 {
 	States
 	{
 	Spawn:
 		ZLEG A 0;
 		Goto SpawnLoop;
-	RealDeath:
-		TNT1 A -1
-		{
-			A_StartSound("misc/xdeath5");
-			A_FaceTarget();
-			A_SpawnSubGibs("BDP_ZombiemanFootGib",1,-2,2);
-			A_SpawnSubGibs("BDP_ZombiemanThighGib",1,2,2);
-		}
-		Stop;
 	}
 }
 
