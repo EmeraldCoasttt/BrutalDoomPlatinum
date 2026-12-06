@@ -93,3 +93,14 @@ nashgore/bodydrop "sounds/nashgore/body drop 01.ogg"
 
 nashgore/bullethitflesh "sounds/nashgore/bullet hit flesh.ogg"
 $volume nashgore/bullethitflesh 0.23
+
+nashgore/headbounce01 "sounds/gore/new/HEDBOUN1.ogg"
+nashgore/headbounce02 "sounds/gore/new/HEDBOUN2.ogg"
+nashgore/headbounce03 "sounds/gore/new/HEDBOUN3.ogg"
+
+$random nashgore/headbounce
+{
+	nashgore/headbounce01
+	nashgore/headbounce02
+	nashgore/headbounce03
+}

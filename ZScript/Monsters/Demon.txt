@@ -297,7 +297,11 @@ class BDP_Demon : BDP_Actor Replaces Demon
 		SARG N -1;
 		Stop;
 	DeathRemoveArm:
-		SAAR A 8;
+		SAAR A 8
+		{
+			A_FaceTarget();
+			A_SpawnGore("BDP_DemonGoreGroups", GROUP_LeftArm, 5, zpos:32);
+		}
 		SAAR B 8 A_Scream();
 		TNT1 A 0 A_Jump(32, "Collapse");
 		SAAR J 1 A_SufferState("SufferDeath");
@@ -319,10 +323,14 @@ class BDP_Demon : BDP_Actor Replaces Demon
 		SAAR F -1;
 		Stop;
 	Death.SufferDeath:
-		TNT1 A 0 A_FaceTarget();
+		TNT1 A 0
+		{
+			A_FaceTarget();
+			A_XScream();
+			A_SpawnGore("BDP_DemonGoreGroups", GROUP_Face, 5, zpos:32);
+		}
 		SAAR GGGGGGG 2;
 		TNT1 A 0 A_NoBlocking();
-		TNT1 A 0 A_Scream(); 
 		TNT1 A 0 A_SpawnItem ("HealthPlusFatalityBonus");
 		SAAR HHHHHHHHH 2;
 		SAAR I -1;
@@ -363,10 +371,15 @@ class BDP_Demon : BDP_Actor Replaces Demon
 		TNT1 A 0 A_JumpIfCloser(300, "Death.Strong");
 		Goto Death+4;
 	DeathHeadExplode:
+		TNT1 A 0
+		{
+			A_FaceTarget();
+			A_XScream();
+			A_SpawnGore("BDP_DemonGoreGroups", GROUP_Head, 5, zpos:32);
+		}
 		SARH EEEEEE 2;
 		SARH FFFFFF 2;
 		TNT1 A 0 A_NoBlocking();
-		TNT1 A 0 A_PlaySound("misc/xdeath4");//A_Scream 
 		SARH GGGGGG 2;
 		//TNT1 A 0 A_SpawnItem("DeadDemonNoHead2");
 		SARH H -1;
@@ -375,12 +388,16 @@ class BDP_Demon : BDP_Actor Replaces Demon
 		TNT1 A 0;
 		TNT1 A 0 A_Jump(64, "DeathHeadExplode");
 		TNT1 A 0 A_Jump(128, "DeathRemoveArm");
-		TNT1 A 0 A_FaceTarget();
+		TNT1 A 0
+		{
+			A_FaceTarget();
+			A_XScream();
+			A_SpawnGore("BDP_DemonGoreGroups", GROUP_Face, 5, zpos:32);
+		}
 	Death.Strong2:
 		SARH AAAAAAA 2;
 		SARH BBBBBB 2;
 		TNT1 A 0 A_NoBlocking();
-		TNT1 A 0 A_Scream();
 		SARH CCCCCC 2;
 		//TNT1 A 0 A_SpawnItem("DeadDemonNoHead");
 		SARH D -1;
@@ -423,13 +440,15 @@ class BDP_Demon : BDP_Actor Replaces Demon
 	Death.Blast:
 	Death.SSG:
 	Death.Railgun:
-		TNT1 A 0;
-		TNT1 A 0 A_Stop();
-		SARC A 1 A_Pain();
-		SARC A 1 A_FaceTarget();
-		TNT1 A 0 A_XScream();
-		TNT1 A 0 A_NoBlocking();
-		SARC AAABBBCCCDDD 3;
+		SARC A 9
+		{
+			A_Stop();
+			A_XScream();
+			A_FaceTarget();
+			A_NoBlocking();
+			A_SpawnGore("BDP_DemonGoreGroups", GROUP_Head, 5, zpos:32);
+		}
+		SARC BCD 9;
 		//SARC D 0 A_SpawnItem("DeadDemonHalf23");
 		SARC D -1;
 		Stop;
@@ -552,9 +571,13 @@ class BDP_Demon : BDP_Actor Replaces Demon
 		Stop;
 	XDeath:
 	DEath.Explosive:
-		TNT1 A 0 A_XScream();
-		TNT1 A 0 A_NoBlocking();
-		TNT1 A 0 A_FaceTarget();
+		TNT1 A 0
+		{
+			A_XScream();
+			A_NoBlocking();
+			A_FaceTarget();
+			A_SpawnGore("BDP_DemonGoreGroups", GROUP_All, 5, zpos:32);
+		}
 		SAGB ABCEFGHIJ 5;
 		SAGB J -1;
 		Stop;
@@ -767,6 +790,107 @@ class DemonAttack : BaronBall
 	}
 }
 
+class BDP_DemonGoreGroups : BDP_GoreGroup
+{
+	override void AddGoreGroups(EGoreGroups group)
+	{
+		switch(group)
+		{
+		case GROUP_Head:
+			AddGoreActor("BDP_DemonJawGib");
+		case GROUP_Face:
+			AddGoreActor("BDP_BrainGib", 5);
+			AddGoreActor("BDP_EyeGib", 2);
+			AddGoreActor("BDP_ToothGib", 6);
+			AddGoreActor("Blood", 3);
+			AddGoreActor("NashGoreBloodSpurt", 6);
+			break;
+		case GROUP_LeftArm:
+			AddGoreActor("BDP_DemonArmGib", 1);
+			break;
+		case GROUP_RightArm:
+			AddGoreActor("BDP_DemonArmGib", 1);
+			break;
+		case GROUP_LeftLeg:
+			AddGoreActor("BDP_DemonLegGib", 1);
+			break;
+		case GROUP_RightLeg:
+			AddGoreActor("BDP_DemonLegGib", 1);
+			break;
+		}
+	}
+	
+	override void GetGoreGroups(in out array<class<Actor>> actors)
+	{
+		actors = self.actors;
+	}
+}
+
+class BDP_DemonHeadGib : BDP_BaseGib
+{
+	Default
+	{
+		BounceSound "nashgore/headbounce";
+		+SPECIAL
+		+SOLID
+	}
+	
+	override void Touch(Actor toucher)
+	{
+		//referenced from doom deluxe
+		if(!toucher || !toucher.player || vel.z || bMISSILE) return;
+		VelFromAngle(-clamp(toucher.vel.xy.Length() * 1.5, 2, 6), AngleTo(toucher));
+		A_StartSound("nashgore/headbounce");
+		vel.z = 3;
+	}
+	
+	States
+	{
+	Spawn:
+		DEMH A 0;
+		Goto SpawnLoop;
+	Death:
+		#### B 0
+		{
+			A_GibDeath();
+			A_ChangeLinkFlags(false);
+			bTHRUACTORS = false;
+			frame = random(1, 2);
+		}
+		Goto DeathCont;
+	}
+}
+
+class BDP_DemonArmGib : BDP_BaseGib
+{
+	States
+	{
+	Spawn:
+		HND8 A 0;
+		Goto SpawnLoop;
+	}
+}
+
+class BDP_DemonLegGib : BDP_BaseGib
+{
+	States
+	{
+	Spawn:
+		LEG8 A 0;
+		Goto SpawnLoop;
+	}
+}
+
+class BDP_DemonJawGib : BDP_BaseGib
+{
+	States
+	{
+	Spawn:
+		PDG1 A 0;
+		Goto SpawnLoop;
+	}
+}
+
 class DeadDemonSpawner : RandomSpawner 
 {
 	Default
@@ -791,37 +915,18 @@ class DeadDemon1 : CurbstompedMarine //Replaces DeadDemon
 	{
 		Radius 18;
 		Height 12;
-		+SHOOTABLE
 		+NOTELEPORT
 		+MOVEWITHSECTOR
 		+CORPSE
 		+FLOORCLIP
 		-SOLID
 		-THRUACTORS
-		+SHOOTABLE
-		-GHOST
-		-THRUGHOST
-		Species "Marines";
-		damagefactor "Crush", 50.0;
 		Mass 9000;
-		Health 300;
-		damagefactor "Trample", 0.0;
 	}
 	States
 	{
 	Spawn:
 		SARG N -1;
-		Stop;
-	Death:
-		TNT1 A 0 A_FaceTarget();
-		TNT1 A 0 A_NoBlocking();
-		TNT1 A 0 A_SpawnItem("DeadDemonNoHead");
-		Stop;
-	Death.Plasma:
-	Death.Plasma2:
-		EXPL AAA 0 A_CustomMissile ("ExplosionSmoke", 32, 0, random (0, 360), 2, random (0, 360));
-		CARB JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ 10 A_CustomMissile ("SmallSmoke", 1, 0, random (0, 360), 2, random (0, 160));
-		CARB J -1;
 		Stop;
 	}
 }

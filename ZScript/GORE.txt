@@ -180,70 +180,62 @@ class BDP_BaseGib : NashGoreGibs
 		BDP_BaseGib.BloodSplashes true;
 	}
 	
-	/*action void A_SpawnGore(class<BDP_GoreGroup> groupClass, GoreGroups group, double velocity, int angleRange = 180, double zpos = 0.0)
+	void A_GibBounce()
 	{
-		BDP_GoreGroup g = BDP_GoreGroup.Create(groupClass);
-		array<class<Actor>> actors;
-		g.GetGoreGroups(actors, group);
-		for(int i = 0; i < actors.size(); i++)
+		bouncefactor *= 0.73;
+
+		// boing boing
+		if (WaterLevel == 0 && CanStretch)
+			Scale.X = Default.Scale.X * 2.224;
+
+		// spawn one large blood splash upon bounce impact
+		if(BloodSplashes)
 		{
-			let [result,actor] = A_SpawnItemEx(actors[i], zofs:zpos);
-			//if(g.flipsprite[i] > -1) actor.bSPRITEFLIP = g.flipsprite[i];
-			actor.Vel3DFromAngle(velocity * frandom(0.8,1.2), angle + random(-angleRange, angleRange), random(0, -180));
+			Actor bloodSplash;
+			bool result;
+			[result, bloodSplash] = A_SpawnItemEx("NashGoreBloodFloorSplash", flags: NashGoreBloodBase.BLOOD_FLAGS);
+			if (bloodSplash)
+				bloodSplash.Scale = (bloodSplash.Scale.X * 2.0, bloodSplash.Scale.Y * 2.0);
 		}
-	}*/
+	}
+	
+	void A_GibDeath()
+	{
+		A_SetRoll(0);
+
+		// clip gib into terrain
+		let t = GetFloorTerrain();
+
+		// clip by 2 map units; ignore the terrain's FootClip value
+		if (t && t.FootClip > 0)
+			FloorClip = 2.0;
+
+		if(bloodSplashes)
+		{
+			class<Actor> cls;
+			if (nashgore_bloodtype == 0)
+				cls = "NashGoreBloodSpot";
+			else if (nashgore_bloodtype == 1)
+				cls = "NashGoreBloodSpotClassic";
+			int failChance = 150;
+			A_SpawnItemEx(cls, flags: (NashGoreBloodBase.BLOOD_FLAGS | SXF_TRANSFERPOINTERS) & ~SXF_NOCHECKPOSITION, failChance);
+		}
+
+		if (NashGoreHandler.CheckForVoxels())
+			NashGoreGameplayStatics.AlignToPlane(self);
+
+		NashGoreGameplayStatics.FixZFighting(self);
+	}
 	
 	States
 	{
 	Bounce.Floor:
-		"####" "#" 0
-		{
-			bouncefactor *= 0.73;
-
-			// boing boing
-			if (WaterLevel == 0 && CanStretch)
-				Scale.X = Default.Scale.X * 2.224;
-
-			// spawn one large blood splash upon bounce impact
-			if(BloodSplashes)
-			{
-				Actor bloodSplash;
-				bool result;
-				[result, bloodSplash] = A_SpawnItemEx("NashGoreBloodFloorSplash", flags: NashGoreBloodBase.BLOOD_FLAGS);
-				if (bloodSplash)
-					bloodSplash.Scale = (bloodSplash.Scale.X * 2.0, bloodSplash.Scale.Y * 2.0);
-			}
-		}
+		#### # 0 A_GibBounce();
 		Goto SpawnLoop;
 	Death:
-		"####" B 0
-		{
-			A_SetRoll(0);
-
-			// clip gib into terrain
-			let t = GetFloorTerrain();
-
-			// clip by 2 map units; ignore the terrain's FootClip value
-			if (t && t.FootClip > 0)
-				FloorClip = 2.0;
-
-			if(bloodSplashes)
-			{
-				class<Actor> cls;
-				if (nashgore_bloodtype == 0)
-					cls = "NashGoreBloodSpot";
-				else if (nashgore_bloodtype == 1)
-					cls = "NashGoreBloodSpotClassic";
-				int failChance = 150;
-				A_SpawnItemEx(cls, flags: (NashGoreBloodBase.BLOOD_FLAGS | SXF_TRANSFERPOINTERS) & ~SXF_NOCHECKPOSITION, failChance);
-			}
-
-			if (NashGoreHandler.CheckForVoxels())
-				NashGoreGameplayStatics.AlignToPlane(self);
-
-			NashGoreGameplayStatics.FixZFighting(self);
-		}
-		"####" BBBBBBBBBB 1
+		#### B 0 A_GibDeath();
+	DeathCont:
+		#### ########## 1
 		{
 			if (WaterLevel < 3 && BloodSplashes)
 			{
@@ -254,7 +246,7 @@ class BDP_BaseGib : NashGoreGibs
 					frandom[rnd_GibFloorSplash](0.0, 360.0), NashGoreBloodBase.BLOOD_FLAGS, failChance);
 			}
 		}
-		"####" B -1;
+		#### # -1;
 		Stop;
 	}
 }
