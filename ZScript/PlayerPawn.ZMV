@@ -1682,7 +1682,7 @@ class BDP_PlayerPawn : PlayerPawn
 			{
 				A_sethealth(100);
 			}
-			A_startsound("ALLKILL",227,CHANF_LOCAL,1.0,ATTN_NONE);
+			A_startsound("MODSTING",227,CHANF_LOCAL,1.0,ATTN_NONE);
 			If(random(0,50) == 5)
 			{
 				A_startsound("YIPPEE",228,CHANF_LOCAL,1.0,ATTN_NONE);
