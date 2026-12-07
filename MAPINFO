@@ -39,11 +39,6 @@ DoomEdNums
 	26018 = TitlePhobos
 	26019 = TitleMars
 	26020 = TNTShipSpawner
-	26022 = BDP_ShockFactorPickup
-	26023 = BDP_PerfectHatredPickup
-	26025 = BDP_GunSlingerPickup
-	26026 = BDP_OneUpmanshipPickup
-	26027 = BDP_UltraNightmarePickup
 	26028 = HeavyRain
 	3134 = BDP_BattleRifle
 	5462 = BDP_Turret

@@ -10,11 +10,6 @@ class BDP_ModifierEvents : EventHandler
 		return bdp_active_modifiers;
 	}
 	
-	static bool checkModifierUnlocked(int toCheck)
-	{	
-		return (bdp_unlocked_modifiers & toCheck);
-	}
-	
 	override void WorldTick()
 	{	
 		if( doOpenModifiers && curleveltics >= 2 ) 
@@ -87,9 +82,6 @@ class BDP_ModifierEvents : EventHandler
 		{
 			string clsName = md.getClassName();
 			clsName = clsName.MakeLower();
-			
-			if(!checkModifierUnlocked(md.bitFlag) && !bdp_modifiers_allunlocked )
-				continue;
 			
 			if(activeMods & md.bitFlag)
 				md.enabled = true;

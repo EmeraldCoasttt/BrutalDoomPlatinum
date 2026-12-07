@@ -22,6 +22,8 @@ version "5.0.0"
 
 #include "Zscript/Items/Ammo.txt"
 
+#include "ZScript/MercilessReward.zsc"
+
 #include "Zscript/Items/Equipment/Equipment.txt"
 #include "Zscript/Items/Equipment/Berserk.txt"
 #include "Zscript/Items/Equipment/BoosterFrame.txt"
@@ -167,7 +169,6 @@ version "5.0.0"
 #include "ZScript/Modifiers/modifier_base.zsc"
 #include "ZScript/Modifiers/modifiers.zsc"
 #include "ZScript/Modifiers/modifier_events.zsc"
-#include "ZScript/Modifiers/modifier_items.zsc"
 
 #include "ZScript/Menus/Base/sbs.zsc"
 #include "ZScript/Menus/Base/menu_elements.zsc"

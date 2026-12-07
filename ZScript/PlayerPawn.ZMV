@@ -313,6 +313,25 @@ class BDP_PlayerPawn : PlayerPawn
 		
     }
 	
+	void HandleRewards()
+	{
+		array<class<BDP_Equipment>> rewards;
+		for(int i = 0; i < AllClasses.Size(); i++)
+		{
+			let checkedClass = (class<BDP_Equipment>)(AllClasses[i]);
+			if(checkedClass && !checkedClass.IsAbstract()) rewards.push(checkedClass);
+		}
+		int index = random(0, rewards.Size() - 1);
+		GiveInventory(rewards[index], 1);
+		let equip = BDP_Equipment(FindInventory(rewards[index]));
+		if(!ownedEquipment)
+		{
+			ownedEquipment = equip;
+		}
+		A_Print(equip.PickupMessage());
+		SetInventory("BDP_MercilessReward", 0);
+	}
+	
 	//from project brutality
 	action void A_UseLine(int range = 64) {
 		FLineTraceData useline;
@@ -676,6 +695,7 @@ class BDP_PlayerPawn : PlayerPawn
 	override void Travelled() {
 		super.Travelled();
 		showKickflash = false;
+		HandleRewards();
 	}
 	
 	override void CheckWeaponChange()
@@ -904,7 +924,8 @@ class BDP_PlayerPawn : PlayerPawn
 		// If not weapon, do the usual:
 		let weap = Weapon(item);
 		let equip = BDP_Equipment(item);
-		if (!weap && !equip) return true;
+		let heart = BDP_DemonicHeart(item);
+		if (!weap && !equip && !heart) return true;
 		
 		if(weap)
 		{
@@ -1096,6 +1117,29 @@ class BDP_PlayerPawn : PlayerPawn
 			focusItem = equip;
 			return false;
 		}
+		else if(heart)
+		{
+			if (distance3d(heart) > 128)
+			{
+				return true;
+			}
+			
+			if (heart == focusItem && manualPickup)
+			{
+				// and flush the pointer:
+				focusItem = null;
+				manualPickup = false;
+				return true;
+			}
+			
+			Bindings.GetAllKeysForCommand(usekeys,"+use");
+			string keystr = "\cl\cg"..Bindings.NameAllKeys(usekeys, false).."\cl"; //get buttons and colorize
+			keystr.Replace(", ","\cl/\cg"); //clean up the separators
+			focusItemPrompt = "Press "..keystr.." to crush the heart";
+			
+			focusItem = heart;
+			return false;
+		}
 		return false;
 	}
 	
@@ -1116,7 +1160,8 @@ class BDP_PlayerPawn : PlayerPawn
 		
 		let weap = Weapon(item);
 		let equip = BDP_Equipment(item);
-		if (!weap && !equip) return;
+		let heart = BDP_DemonicHeart(item);
+		if (!weap && !equip && !heart) return;
 		
 
 		// If it was in the picked-up list, remove it from there:

@@ -231,13 +231,13 @@ OptionMenu "DoxGameplayOptions"
 	Tooltip "Pixel aspect ratio. 5:6 is identical to vanilla Doom."
 	Slider "Pixel Smoothing", "bdp_ve_smooth", 0, 100, 5, 0, "bdp_ve_lowres"
 	Tooltip "Smooths out pixel borders. A setting above zero may look nicer on lower-resolution displays."
-	StaticText ""
+	/*StaticText ""
 	StaticText "-------------------------------------------------------", "black"
 	StaticText "CHEATS", "fire"
 	StaticText "-------------------------------------------------------", "black"
 	StaticText ""
 	Option "All Modifiers Unlocked", "BDP_MODIFIERS_ALLUNLOCKED", "YesNo"
-	Tooltip "Allow selecting any modifier. This will not permanently affect your unlocked modifiers if you choose to disable it later."
+	Tooltip "Allow selecting any modifier. This will not permanently affect your unlocked modifiers if you choose to disable it later."*/
 }
 
 OptionValue "VE_PAR"

@@ -1,0 +1,120 @@
+class BDP_DemonicHeart : Inventory
+{
+	Default
+	{
+		Tag "Demonic Heart";
+		Inventory.Icon "HARTA0";
+		Inventory.MaxAmount 0;
+		Inventory.PickupMessage "Got a demonic heart.";
+		Scale 0.25;
+		FloatBobStrength 0.5;
+		+INVENTORY.AUTOACTIVATE
+		+BRIGHT
+		+FLOATBOB
+	}
+	
+	override bool Use(bool pickup)
+	{
+		owner.TakeInventory("BDP_DemonicHeartStates", 1);
+		owner.GiveInventory("BDP_DemonicHeartStates", 1);
+		owner.A_startsound("MODSTING",720,0,1.0,ATTN_NONE);
+		return true;
+	}
+	
+	States
+	{
+	Spawn:
+		HART A 9;
+		HART B 2 A_StartSound("items/heartbeat", attenuation:0.5);
+		HART CB 2;
+		HART A 3;
+		HART B 2;
+		Loop;
+	}
+}
+
+class BDP_DemonicHeartStates : CustomInventory
+{
+	Default
+	{
+		Inventory.MaxAmount 1;
+		+INVENTORY.AUTOACTIVATE
+	}
+	
+	int hbcounter;
+	
+	override void Tick()
+	{
+		return;
+	}
+	
+	States
+	{
+	Use:
+		TNT1 A -1
+		{
+			let dplr = BDP_PlayerPawn(invoker.owner);
+			dplr.canLedgeClimb = false;
+			A_ClearOverlays(49,50);
+			A_Overlay(90, "CrushHeart");
+			player.SetPSprite(1, player.readyweapon.ResolveState("TossItem"));
+			A_OverlayOffset(90); //no args resets it to default position.
+		}
+		Wait;
+	CrushHeart:
+		TNT1 A 5;
+		CRSH ABC 1;
+	Heartbeat:
+		CRSH D 9
+		{
+			invoker.hbcounter++;
+		}
+		CRSH E 2 A_StartSound("items/heartbeat");
+		CRSH FE 2;
+		CRSH D 3;
+		CRSH E 2;
+		TNT1 A 0 A_JumpIf(invoker.hbcounter < 3, "Heartbeat");
+	Squeeze:
+		CRSH D 2
+		{
+			invoker.hbcounter++;
+			A_OverlayOffset(90, random(-1, 1), random(31, 33));
+		}
+		CRSH E 2
+		{
+			A_StartSound("items/heartbeat");
+			A_OverlayOffset(90, random(-1, 1), random(31, 33));
+		}
+		CRSH FEDD 2 A_OverlayOffset(90, random(-1, 1), random(31, 33));
+		TNT1 A 0 A_JumpIf(invoker.hbcounter < 6, "Squeeze");
+		TNT1 A 0
+		{
+			A_OverlayOffset(90);
+			A_StartSound("misc/gibbed", 0);
+			A_StartSound("nashgore/bigsoup01");
+			for(int i = 0; i < 20; i++)
+			{
+				A_FireProjectile("NashGoreDefaultBlood", random(-45, 45), spawnofs_xy:5, spawnheight:-5, pitch:random(-45, 45));
+			}
+			GiveInventory("BDP_MercilessReward", 1);
+			A_Print("Cursed blood splatters across your hands...\n(equipment granted on next map)",5);
+		}
+		CRSH G 2;
+		CRSH H 10;
+		CRSH IJK 1;
+		TNT1 A 5;
+		TNT1 A 0
+		{
+			player.SetPSprite(1, player.readyweapon.ResolveState("FinishToss"));
+			TakeInventory("BDP_DemonicHeartStates", 1);
+		}
+		Stop;
+	}
+}
+class BDP_MercilessReward : Inventory
+{
+	Default
+	{
+		Inventory.MaxAmount 1;
+	}
+}

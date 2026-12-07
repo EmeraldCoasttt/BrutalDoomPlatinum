@@ -762,11 +762,11 @@
 			If(!mercilessgranted && currentkills > 5 && currentkills == (Level.Total_Monsters - 1) && e.thing && e.thing.bcountkill)
 			{
 				mercilessgranted = true;
-				let modspawn = Actor.spawn("BDP_ModifierSpawner",e.thing.pos);
-				If(modspawn)
+				let heart = Actor.spawn("BDP_DemonicHeart",e.thing.pos);
+				If(heart)
 				{
-					modspawn.vel.z = 5;
-					console.printf("Modifier Spawned!");
+					heart.vel.z = 5;
+					console.printf("A demonic heart manifests...");
 				}
 			}
 		
