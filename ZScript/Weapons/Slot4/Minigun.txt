@@ -106,6 +106,14 @@ class BDP_Minigun : BDP_Weapon
 		TNT1 A 1;
 		TNT1 A 0 A_Lower();
 		Wait;
+	Respect:
+		TNT1 A 1 A_SetCrosshairDX("MGUNRet", 500);
+		CHAE UVWX 1 A_WeaponReadyDX();
+		TNT1 A 0 A_StartSound("MINIBEL2", 5);
+		CHAS ABCDEE 1 A_WeaponReadyDX();
+		TNT1 A 0 A_StartSound("MINIBELT", 5);
+		CHAS FFFGHIJLMNOOOPQRST 1 A_WeaponReadyDX();
+		Goto Ready;
 	Select:
 		TNT1 A 0
 		{

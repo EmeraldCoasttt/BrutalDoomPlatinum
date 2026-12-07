@@ -92,6 +92,28 @@ CLASS BDP_SuperShotgun : BDP_Weapon
 		TNT1 A 0 ChangeAmmoIcon1("SHELA0");
 		TNT1 A 0 A_Lower();
 		Wait;
+	Respect:
+		TNT1 A 1 A_SetCrosshairDX("SSGRet", 400);
+		SHT5 DCB 1 A_WeaponReadyDX();
+		SHTZ CDEFGHIII 1 A_WeaponReadyDX();
+		TNT1 A 0 A_StartSound("foley/SSGlowerBeforeOpen",10);
+		SHTZ JLMNO 1 A_WeaponReadyDX();
+		SHTY P 1 A_WeaponReadyDX();
+		SHTY Q 1
+		{
+			A_StartSound("weapons/sshoto");
+			return A_WeaponReadyDX();
+		}
+		SHTZ RRSSSTUVWX 1 A_WeaponReadyDX();
+		TNT1 A 0 A_StartSound("weapons/sshotl");
+		SHTZ YZ 1 A_WeaponReadyDX();
+		SH69 ABCL 1 A_WeaponReadyDX();
+		SHTZ A 0 A_StartSound("foley/SSGraiseAfterClose",10);
+		SH69 LD 1 A_WeaponReadyDX();
+		SHTZ A 0 A_StartSound("weapons/sshotc");
+		SH69 EFGHHIJK 1 A_WeaponReadyDX();
+		SHTZ A 1 A_WeaponReadyDX();
+		Goto Ready;
 	Select:
 		TNT1 A 1
 		{

@@ -108,6 +108,19 @@ class BDP_Revolver : BDP_Weapon
 		TNT1 A 1;
 		TNT1 A 0 A_Lower();
 		Wait;
+	Respect:
+		TNT1 A 1 A_SetCrosshairDX("REVORet",2000);
+		REUS HGF 1 A_WeaponReadyDX();
+		REU1 FHIJKKLLLH 1 A_WeaponReadyDX();
+		TNT1 A 0 A_StartSound("REVOPEN");
+		REU1 MNOPPQR 1 A_WeaponReadyDX();
+		REV2 FGHHIII 1 A_WeaponReadyDX();
+		TNT1 A 0 A_StartSound("REVINSRT");
+		REV2 JKKKKJLMNOOO 1 A_WeaponReadyDX();
+		REV3 ABDF 1 A_WeaponReadyDX();
+		TNT1 A 0 A_StartSound("REVCLOSE");
+		REV3 GHIIJKLMN 1 A_WeaponReadyDX();
+		Goto Ready;
 	Select:
 		TNT1 A 1
 		{

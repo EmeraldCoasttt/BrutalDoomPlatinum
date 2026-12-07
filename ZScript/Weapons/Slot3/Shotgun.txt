@@ -65,9 +65,9 @@ class BDP_Shotgun : BDP_Weapon
 		Goto Ready;
 	Respect:
 		TNT1 A 1 A_SetCrosshairDX("SGUNRet", 400);
-		SHTA MLKJ 1 A_WeaponReadyDX();
+		SHTA MLK 1 A_WeaponReadyDX();
 		TNT1 A 0 A_StartSound("foley/ShotgunPumpMisc", 10);
-		SHTN ABCDEFG 1 A_WeaponReadyDX();
+		SHTN BCDEFG 1 A_WeaponReadyDX();
 		TNT1 A 0
 		{
 			A_StartSound("foley/ShotgunPumpIn", 11);

@@ -117,7 +117,14 @@ CLASS BDP_BattleRifle : BDP_Weapon
 	SprintEnd:
 		BR4K DCBA 1 A_SetBRSprites("BREK");
 		Stop;
-	
+		Respect:
+			TNT1 A 1 A_SetCrosshairDX("BR45Ret",2000);
+			BRES DCB 1 A_WeaponReadyDX();
+			BR4R ABCDE 1 A_WeaponReadyDX();
+			BR4R FGGGGGGHIJKLMNOP 1 A_WeaponReadyDX();
+			TNT1 A 0 A_startsound("BR45LOAD",3);
+			BR4R QRSTUVWX 1 A_WeaponReadyDX();
+			Goto Ready;
 		Select:
 			TNT1 A 1
 			{

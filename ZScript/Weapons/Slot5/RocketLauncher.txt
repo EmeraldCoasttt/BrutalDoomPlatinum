@@ -232,6 +232,18 @@ CLASS BDP_RocketLauncher : BDP_Weapon
 		TNT1 A 1;
 		TNT1 A 0 A_Lower();
 		Wait;
+	Respect:
+		TNT1 A 1 A_SetCrosshairDX("ROCKRet",2000);
+		MISR FGH 1 A_WeaponReadyDX();
+		MISR IJKLMM 1 A_WeaponReadyDX();
+		MISR N 3 A_WeaponReadyDX();
+		MISR OPQRSSTTTT 1 A_WeaponReadyDX();
+		TNT1 A 0 A_StartSound("ROCKREL2");
+		MISR UVVVWX 1 A_WeaponReadyDX();
+		MISR Y 7 A_WeaponReadyDX();
+		MISR ZZ 1 A_WeaponReadyDX();
+		MIR2 ABCDE 1 A_WeaponReadyDX();
+		Goto Ready;
 	Select:
 		TNT1 A 1 {A_SetCrosshairDX("ROCKRet",2000); A_GunSlingerMag();}
 		RLNG A 0 A_Giveinventory("RocketLauncherSelected",1);

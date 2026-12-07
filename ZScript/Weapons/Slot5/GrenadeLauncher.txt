@@ -79,6 +79,25 @@ class BDP_GrenadeLauncher : BDP_Weapon
 		TNT1 A 0 ChangeAmmoIcon1("ROCKA0");
 		TNT1 A 0 A_Lower();
 		Wait;
+	Respect:
+		TNT1 A 1 A_SetCrosshairDX("NADERet", 500);
+		GLR1 LMN 1 A_WeaponReadyDX();
+		GLR1 O 1 A_WeaponReadyDX();
+		GLR1 PP 1 A_WeaponReadyDX();
+		GLR1 QRSTUU 1 A_WeaponReadyDX();
+		GLR1 W 1
+		{
+			A_StartSound("Weapons/GrenadeLoad");
+			return A_WeaponReadyDX();
+		}
+		GLR1 XYZ 1 A_WeaponReadyDX();
+		GLR2 A 1 A_WeaponReadyDX();
+		TNT1 A 2 A_WeaponReadyDX();
+		TNT1 A 0 A_StartSound("foley/GLUpwardsToClose",10);
+		TNT1 A 1 A_WeaponReadyDX();
+		TNT1 A 0 A_StartSound("Weapons/GrenadeClose");
+		GLSA DCBA 1 A_WeaponReadyDX();
+		Goto StrapIdle;
 	Select:
 		TNT1 A 1
 		{

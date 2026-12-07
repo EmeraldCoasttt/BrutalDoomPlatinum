@@ -90,6 +90,28 @@ class BDP_AssaultRifle : BDP_Weapon
 		RIFG EDCB 1;
 		TNT1 A 0 A_Lower();
 		Wait;
+	Respect:
+		TNT1 A 1 A_SetCrosshairDX("RIFLRet", 1000);
+		3IFR ABCDEF 1 A_WeaponReadyDX();
+		RIFR GG 1 A_WeaponReadyDX();
+		RIFR H 2 A_WeaponReadyDX();
+		RIFR IJKLMNNO 1 A_WeaponReadyDX();
+		RIFR OON 1 A_WeaponReadyDX();
+		RIFR A 0 A_StartSound("Relo2", 5);
+		RIFR PQR 1 A_WeaponReadyDX();
+		TNT1 A 0 A_reloadmag(1);
+		RIFR STUU 1 A_WeaponReadyDX();
+		RIFR VVVWXYZ 1 A_WeaponReadyDX();
+		RIFR [ 1 A_WeaponReadyDX();
+		RIFR B 1 A_WeaponReadyDX();
+		2IFR A 1 A_WeaponReadyDX();
+		2IFR BCDEFG 1 A_WeaponReadyDX();
+		2IFR H 3 A_WeaponReadyDX();
+		TNT1 A 0 A_StartSound("Rifle/Bolt1", 5);
+		2IFR IJJJ 1 A_WeaponReadyDX();
+		TNT1 A 0 A_StartSound("Rifle/Bolt2", 5);
+		2IFR KKLMNOP 1 A_WeaponReadyDX();
+		Goto Ready;
 	Select:
 		TNT1 A 1
 		{

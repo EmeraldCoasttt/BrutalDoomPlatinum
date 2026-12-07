@@ -16,6 +16,10 @@ class BDP_DualSMG : BDP_Weapon
 	}
 	States
 	{
+	CacheSprites:
+		LSUF A 0;
+		RSUF A 0;
+		Stop;
 	TossItem:
 		TNT1 A 4 A_DrawDualOverlays("DeselectLeft","DeselectRight");
 		TNT1 A 1;
@@ -53,10 +57,24 @@ class BDP_DualSMG : BDP_Weapon
 		TNT1 A 1 A_WeaponReadyDX(WRF_ALLOWRELOAD);
 		Loop;
 	ReadyLeft:
-		LSMG A 1 A_HandleDualFiring(null,null,true);
+		LSMG A 1
+		{
+			if(!GetMagLoaded())
+			{
+				A_SetFrame(1);
+			}
+			A_HandleDualFiring(null,null,true);
+		}
 		Loop;
 	ReadyRight:
-		RSMG A 1 A_HandleDualFiring(null,null,true);
+		RSMG A 1
+		{
+			if(!GetDualMagLoaded())
+			{
+				A_SetFrame(1);
+			}
+			A_HandleDualFiring(null,null,true);
+		}
 		Loop;
 	SpecialAction:
 		TNT1 A 0 A_EndDual();
@@ -66,11 +84,29 @@ class BDP_DualSMG : BDP_Weapon
 		TNT1 A 0 A_Lower();
 		Wait;
 	DeselectLeft:
-		LSMG A 2;
-		LSMS ABCD 1;
+		LSMG A 2
+		{
+			if(!GetMagLoaded())
+			{
+				A_SetFrame(1);
+			}
+		}
+		LSMS ABCD 1
+		{
+			if(!GetMagLoaded())
+			{
+				A_SetFrame(player.FindPSprite(OverlayID()).frame + 4);
+			}
+		}
 		Stop;
 	DeselectRight:
-		RSMS ABCD 1;
+		RSMS ABCD 1
+		{
+			if(!GetDualMagLoaded())
+			{
+				A_SetFrame(player.FindPSprite(OverlayID()).frame + 4);
+			}
+		}
 		Stop;
 	Select:
 		TNT1 A 1 {A_SetCrosshairDX("DSMGRet", 400); A_GunslingerMag(2);}
@@ -80,17 +116,56 @@ class BDP_DualSMG : BDP_Weapon
 		Goto Ready;
 	SelectLeft:
 		TNT1 A 2;
-		LSMS DCBA 1;
+		LSMS DCBA 1
+		{
+			if(!GetMagLoaded())
+			{
+				A_SetFrame(player.FindPSprite(OverlayID()).frame + 4);
+			}
+		}
 		Goto ReadyLeft;
 	SelectRight:
-		RSMS DCBA 1;
-		RSMG A 2;
+		RSMS DCBA 1
+		{
+			if(!GetDualMagLoaded())
+			{
+				A_SetFrame(player.FindPSprite(OverlayID()).frame + 4);
+			}
+		}
+		RSMG A 2
+		{
+			if(!GetDualMagLoaded())
+			{
+				A_SetFrame(1);
+			}
+		}
 		Goto ReadyRight;
 	SelectFromDual:
 		TNT1 A 0 {A_SetCrosshairDX("DSMGRet", 400); A_StartSound("foley/SMGDualWieldSelect");}
-		SM2S JKLMNOPQ 1 A_WeaponReady(WRF_NOFIRE);
+		TNT1 A 0 A_DrawDualOverlays("SelectFromDualLeft","SelectFromDualRight");
+		TNT1 A 8 A_WeaponReady(WRF_NOFIRE);
 		TNT1 A 0 A_DrawDualOverlays("ReadyLeft","ReadyRight");
 		Goto Ready;
+	SelectFromDualLeft:
+		TNT1 A 4;
+		LM2S ABCD 1
+		{
+			if(!GetMagLoaded())
+			{
+				A_SetFrame(player.FindPSprite(OverlayID()).frame + 4);
+			}
+		}
+		Goto ReadyLeft;
+	SelectFromDualRight:
+		RM2S JK 1;
+		RM2S LMNOPQ 1
+		{
+			if(!GetDualMagLoaded())
+			{
+				A_SetFrame(player.FindPSprite(OverlayID()).frame + 6);
+			}
+		}
+		Goto ReadyRight;
 	MuzzleFlashLeft:
 		LSMM A 1 Bright;
 		Stop;
@@ -110,13 +185,27 @@ class BDP_DualSMG : BDP_Weapon
 			A_MagClick();
 			A_WeaponRecoil(1.0);
 				A_TakeMag();
+			if(!GetMagLoaded())
+			{
+				A_SetSprites("LSUF");
+			}
 		}
 		LSMF B 1
 		{
 			A_ZoomFactor(1.0);
 			A_FireProjectileDX("BDP_SpentPistolCasing",random(-85,-95),random(-40,-60),-12,30,-5);
+			if(!GetMagLoaded())
+			{
+				A_SetSprites("LSUF");
+			}
 		}
-		LSMF C 1;
+		LSMF C 1
+		{
+			if(!GetMagLoaded())
+			{
+				A_SetSprites("LSUF");
+			}
+		}
 		Goto ReadyLeft;
 	MuzzleFlashRight:
 		RSMM A 1 Bright;
@@ -137,13 +226,27 @@ class BDP_DualSMG : BDP_Weapon
 			A_DualMagClick();
 			//A_WeaponRecoil(0.5);
 				A_TakeDualMag();
+			if(!GetDualMagLoaded())
+			{
+				A_SetSprites("RSUF");
+			}
 		}
 		RSMF B 1
 		{
 			A_ZoomFactor(1.0);
 			A_FireProjectileDX("BDP_SpentPistolCasing",random(-85,-95),random(-40,-60),16,30,-5);
+			if(!GetDualMagLoaded())
+			{
+				A_SetSprites("RSUF");
+			}
 		}
-		RSMF C 1;
+		RSMF C 1
+		{
+			if(!GetDualMagLoaded())
+			{
+				A_SetSprites("RSUF");
+			}
+		}
 		Goto ReadyRight;
 	NoAmmoLeft:
 		TNT1 A 0 A_DryFire();
@@ -161,28 +264,49 @@ class BDP_DualSMG : BDP_Weapon
 	DoReload:
 		TNT1 A 5 {invoker.sideFired = false; A_DrawDualOverlays("DeselectLeft","DeselectRight");}
 		TNT1 A 4;
+		TNT1 A 0 A_StartSound("foley/SMGInspectMisc",10);
 		TNT1 A 0 A_JumpIf(DualMag() >= 40, "ReloadLeft");
+		TNT1 A 0 A_JumpIf(!GetDualMagLoaded(), "SkipUnload");
 		3MGR BCDE 1;
 		SMGR FGGHHH 1;
 		TNT1 A 0 A_StartSound("SMGREL1", 5);
 		SMGR IJKLMNO 1;
 		SMGR O 1 A_DiscardDualMag("BDP_SpentSMGMag",1,random(75,85),random(15,25),0,20,-20);
-		SMGR PPPPPPPPPPPPPPPPPPPPPQRSTUUUUV 1;
+		SMGR O 19;
+	ContinueReload:
+		SMGR PPPQRSTUUUUV 1;
 		TNT1 A 0 A_StartSound("SMGREL2", 5);
-		TNT1 A 0 A_ReloadDualMag(1);
+		TNT1 A 0
+		{
+			A_ReloadDualMag(1);
+			SetDualChamberLoaded(true);
+		}
 		SMGR XWXYZZ 1;
 		SM2R ABC 1;
 		3MGR DCB 1 ;
 		TNT1 A 5;
+		Goto ReloadLeft;
+	SkipUnload:
+		3MGR KJIHGF 1;
+		SMGR O 10;
+		Goto ContinueReload;
 	ReloadLeft:
+		TNT1 A 0 A_StartSound("foley/SMGInspectMisc",10);
 		TNT1 A 0 A_JumpIf(invoker.mag >= 40 || !CountInv("BDP_Clip2"), "FinishReload");
+		TNT1 A 0 A_JumpIf(!GetMagLoaded(), "SkipUnloadLeft");
 		4MGR BCDEFGGHHH 1;
 		TNT1 A 0 A_StartSound("SMGREL1", 5);
 		4MGR IJKLMNO 1;
 		4MGR O 1 A_DiscardMag("BDP_SpentSMGMag",1,random(-95,-105),random(15,25),0,20,-20);
-		4MGR PPPPPPPPPPPPPPPPPPPPPQRSTUUUUV 1;
+		4MGR O 19;
+	ContinueReloadLeft:
+		4MGR PPPQRSTUUUUV 1;
 		TNT1 A 0 A_StartSound("SMGREL2", 5);
-		TNT1 A 0 A_ReloadMag(1);
+		TNT1 A 0
+		{
+			A_ReloadMag(1);
+			SetChamberLoaded(true);
+		}
 		4MGR XWXYZZ 1;
 		4M2R ABC 1;
 		4MGR DCB 1 ;
@@ -190,5 +314,9 @@ class BDP_DualSMG : BDP_Weapon
 	FinishReload:
 		TNT1 A 5 A_DrawDualOverlays("SelectLeft","SelectRight");
 		Goto Ready;
+	SkipUnloadLeft:
+		3MGR QPONML 1;
+		4MGR O 10;
+		Goto ContinueReloadLeft;
 	}
 }

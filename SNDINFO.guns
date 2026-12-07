@@ -209,6 +209,7 @@ NAILREL2 NAILREL2 //mag in
 NAILPOP1 NAILPOP1 //barrel snaps back
 NAILAIR NAILAIR
 MINIBELT MINIBELT //ammo belt insert
+MINIBEL2 MINIBEL2
 
 PINSKULL PINSKULL //pinned lost soul break sound
 
