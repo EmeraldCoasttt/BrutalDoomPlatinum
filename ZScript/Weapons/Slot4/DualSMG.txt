@@ -54,7 +54,7 @@ class BDP_DualSMG : BDP_Weapon
 		TNT1 A 4;
 		Stop;
 	Ready:
-		TNT1 A 1 A_WeaponReadyDX(WRF_ALLOWRELOAD);
+		TNT1 A 1 A_WeaponReadyDX(WRF_ALLOWRELOAD|WRF_NOFIRE);
 		Loop;
 	ReadyLeft:
 		LSMG A 1
@@ -63,7 +63,7 @@ class BDP_DualSMG : BDP_Weapon
 			{
 				A_SetFrame(1);
 			}
-			A_HandleDualFiring(null,null,true);
+			A_HandleDualFiring("FireLeft", sprinting:true);
 		}
 		Loop;
 	ReadyRight:
@@ -73,7 +73,7 @@ class BDP_DualSMG : BDP_Weapon
 			{
 				A_SetFrame(1);
 			}
-			A_HandleDualFiring(null,null,true);
+			A_HandleDualFiring("FireRight", sprinting:true);
 		}
 		Loop;
 	SpecialAction:
@@ -189,6 +189,8 @@ class BDP_DualSMG : BDP_Weapon
 			{
 				A_SetSprites("LSUF");
 			}
+			let dplr = BDP_PlayerPawn(invoker.owner);
+			dplr.blockFire = false;
 		}
 		LSMF B 1
 		{
@@ -199,6 +201,7 @@ class BDP_DualSMG : BDP_Weapon
 				A_SetSprites("LSUF");
 			}
 		}
+		TNT1 A 0 A_RefireDX("FireLeft");
 		LSMF C 1
 		{
 			if(!GetMagLoaded())
@@ -230,6 +233,8 @@ class BDP_DualSMG : BDP_Weapon
 			{
 				A_SetSprites("RSUF");
 			}
+			let dplr = BDP_PlayerPawn(invoker.owner);
+			dplr.blockFire = false;
 		}
 		RSMF B 1
 		{
@@ -240,6 +245,7 @@ class BDP_DualSMG : BDP_Weapon
 				A_SetSprites("RSUF");
 			}
 		}
+		TNT1 A 0 A_RefireDX("FireRight");
 		RSMF C 1
 		{
 			if(!GetDualMagLoaded())
@@ -254,13 +260,6 @@ class BDP_DualSMG : BDP_Weapon
 	NoAmmoRight:
 		TNT1 A 0 A_DryFire();
 		Goto ReadyRight;
-	Fire:
-		TNT1 A 1 A_Overlay(3,"FireRight");
-		TNT1 A 1 A_Overlay(2,"FireLeft");
-		TNT1 A 0 { invoker.sideFired = !invoker.sideFired;}
-		TNT1 A 0 A_RefireDX();
-		TNT1 A 1 A_ZoomFactor(1.0);
-		Goto Ready;
 	DoReload:
 		TNT1 A 5 {invoker.sideFired = false; A_DrawDualOverlays("DeselectLeft","DeselectRight");}
 		TNT1 A 4;
