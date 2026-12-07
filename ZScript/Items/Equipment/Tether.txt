@@ -108,7 +108,7 @@ class BDP_TetherDest : Actor
 		{
 			A_StartSound("TETHHUM", flags:CHANF_LOOPING);
 			A_SetRoll(roll - 69);
-			A_SpawnItemEx("TetherSpark", random(10, -10), random(10, -10), random(30,50), random(-0.8, 0.8), random(-0.8, 0.8), random(-0.5, 0.5), random(-1,-360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION);
+			A_SpawnItemEx("TetherSpark", random(10, -10), random(10, -10), random(30,50), frandom(-0.8, 0.8), frandom(-0.8, 0.8), frandom(-0.5, 0.5), random(-1,-360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION);
 			If(scale.x < 0.5)
 			{
 				scale.x += 0.04;
