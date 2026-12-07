@@ -649,9 +649,8 @@
 	
 	override void worldthingspawned(Worldevent e)
 	{
-		If(e.thing && e.thing.bismonster && !e.thing.findinventory("monsterinventory"))
+		If(e.thing && e.thing.bismonster)
 			{
-			e.thing.giveinventory("monsterinventory",1);
 			e.thing.bdoshadowblock = true;
 			}
 		if(e.thing && level.mapname != 'TITLEMAP' && !e.thing.findinventory("nottitlemap") && e.thing is "playerpawn")
@@ -1069,27 +1068,3 @@ Class CybieRocketTimer : Inventory {
 			}
 	
 		}
-		
-		Class monsterinventory : inventory
-	{
-
-		Default
-		{
-		+INVENTORY.UNDROPPABLE
-		+INVENTORY.UNTOSSABLE
-		inventory.maxamount 1;
-		}
-		
-		Override void doeffect()
-			{
-			/*
-				If(owner && owner.target && owner.target.findinventory("gofatality"))
-					{
-						Owner.a_cleartarget();
-					}
-					*/
-				Super.doeffect();
-				
-			}
-	}
-
