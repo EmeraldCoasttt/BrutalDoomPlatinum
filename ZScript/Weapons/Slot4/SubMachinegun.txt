@@ -152,6 +152,7 @@ class BDP_SubmachineGun : BDP_Weapon
 		Goto Ready;
 	DoReload: 
 		TNT1 A 0 A_EndAim();
+		TNT1 A 0 A_JumpIf(invoker.mag > 0 && !GetChamberLoaded(), "Rechamber");
 		TNT1 A 0 A_StartSound("foley/SMGInspectMisc",10);
 		TNT1 A 0 A_JumpIf(!GetMagLoaded(), "SkipUnload");
 		SMGR BCDEFGGHHH 1;
@@ -163,19 +164,32 @@ class BDP_SubmachineGun : BDP_Weapon
 		SMGR PPPQRSTUUUUV 1;
 		TNT1 A 0 A_StartSound("SMGREL2");
 		TNT1 A 0 A_StartSound("PISTFOL5",10);
-		TNT1 A 0
-		{
-			A_ReloadMag(1);
-			SetChamberLoaded(true);
-		}
+		TNT1 A 0 A_ReloadMag(1);
 		SMGR XWXYZZ 1;
 		SM2R ABC 1;
 		SMGR DCB 1;
+		TNT1 A 0 A_JumpIf(!GetChamberLoaded(), "Rechamber");
 		Goto Ready;
 	SkipUnload:
 		2MGR EDCBA 1;
 		SMGR O 10;
 		Goto ContinueReload;
+	Rechamber:
+		SMGR A 2;
+		TNT1 A 0 A_StartSound("SMGPUMP", 3);
+		SMGP ABC 1;
+		SMGP D 3 SetChamberLoaded(true);
+		SMGP EFGH 1;
+		SMGR A 5;
+		Goto Ready;
+	Fidget:
+		SMGR A 2 A_WeaponReadyDX(kicksprint:false);
+		TNT1 A 0 A_StartSound("SMGPUMP", 3);
+		SMGP ABC 1 A_WeaponReadyDX(kicksprint:false);
+		SMGP D 3 A_WeaponReadyDX(kicksprint:false);
+		SMGP EFGH 1 A_WeaponReadyDX(kicksprint:false);
+		SMGR A 5 A_WeaponReadyDX(kicksprint:false);
+		Goto Ready;
  	Spawn:
 		TNT1 A 0 NoDelay A_jump(256,"spawn1","spawn2","spawn3");
 		LOOP;
