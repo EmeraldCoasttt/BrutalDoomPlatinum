@@ -31,7 +31,7 @@ class BDP_LostSoul : LostSoul Replaces LostSoul
 {
 	Default
 	{
-		Health 40;
+		Health 120;
 		Radius 16;
 		Height 32;
 		Mass 50;
@@ -62,7 +62,7 @@ class BDP_LostSoul : LostSoul Replaces LostSoul
 		damagefactor "ExplosiveImpact", 3.0;
 		damagefactor "Shrapnel", 3.0;
 		damagefactor "Explosives", 3.0;
-		damagefactor "shotgun", 2.0;
+		damagefactor "shotgun", 1.0;
 		DamageFactor "Freeze",3.0;
 		DamageFactor "Ice",3.0;
 		DamageFactor "Frost",3.0;

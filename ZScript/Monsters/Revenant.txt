@@ -12,7 +12,6 @@ class BDP_Revenant : Revenant Replaces Revenant
 		+FLOORCLIP
 		damagefactor "Crush", 10.0;
 		damagefactor "Plasma", 0.5;
-		damagefactor "SSG", 4.0;
 		damagefactor "Avoid", 0.0;
 		PainChance "Kick", 255;
 		SeeSound "skeleton/sight";
