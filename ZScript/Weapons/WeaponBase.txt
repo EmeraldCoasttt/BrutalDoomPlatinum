@@ -1121,10 +1121,10 @@ Class BDP_Weapon : DoomWeapon abstract//Weapon
 			return ResolveState(null);
 		}
 		
-	Action state A_AutoReloadMag(int minammo = 1, statelabel label = "Reload", bool force = false)
+	Action state A_AutoReloadMag(int minammo = 1, statelabel label = "Reload", bool force = false, bool chamber = true)
 	{
 		//FORCE flag is intended for single shot weapons
-		If(invoker.magCapacity > 0 && (invoker.mag < minammo || !GetChamberLoaded()) && countinv(invoker.ammotype1) >= invoker.magConversion.y && (invoker.owner.getcvar("bdp_autoreload") == true || force == true) && (invoker.readyLeft && invoker.readyRight || !invoker.bDUALWEAPON))
+		If(invoker.magCapacity > 0 && (invoker.mag < minammo || chamber && !GetChamberLoaded()) && countinv(invoker.ammotype1) >= invoker.magConversion.y && (invoker.owner.getcvar("bdp_autoreload") == true || force == true) && (invoker.readyLeft && invoker.readyRight || !invoker.bDUALWEAPON))
 			Return Resolvestate(Label);
 		Return Resolvestate(Null);
 	}
