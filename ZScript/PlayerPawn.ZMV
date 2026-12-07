@@ -240,7 +240,7 @@ class BDP_PlayerPawn : PlayerPawn
 	bool slidefriction;
 	bool blockTaunt;
 	bool blockSprint;
-	int oldInputs[35];
+	array<int> oldInputs;
 	
 	double slideSpeed;
 	
@@ -2491,11 +2491,8 @@ class BDP_PlayerPawn : PlayerPawn
 		}
 		if(blockTaunt && !(player.cmd.buttons & BT_USER4))
 			blockTaunt = false;
-		oldInputs[0] = player.oldbuttons;
-		for(int i = 34; i > 0; i--)
-		{
-			oldInputs[i] = oldinputs[i - 1];
-		}
+		oldInputs.Insert(0, player.oldbuttons);
+		oldInputs.Resize(35);
 		if (focusItem && !BDP_Handler.IsVoodooDoll(self))
 		{
 			// Check if our and weapon's collision boxes no longer align.
