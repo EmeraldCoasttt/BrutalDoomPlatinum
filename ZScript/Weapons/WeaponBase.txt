@@ -1158,6 +1158,7 @@ Class BDP_Weapon : DoomWeapon abstract//Weapon
 		dplr.canLedgeClimb = true;
 		if(dplr.showKickflash != 1 || !player.FindPSprite(50)) DoReadyWeaponToFire(dplr, !(dxflags & WRF_NoPrimary), !(dxflags & WRF_NoSecondary) && invoker.aimMode != 2);
 		DoReadyWeaponToSwitch(player, !(dxflags & WRF_NoSwitch));
+		DoReadyWeaponDisableSwitch(player, dxflags & WRF_DisableSwitch);
 		if(kicksprint && invoker.aimMode == 0)
 			player.WeaponState |= WF_USER1OK;
 		if(invoker.readyLeft && invoker.readyRight || !invoker.bDUALWEAPON)
