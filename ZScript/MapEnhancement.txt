@@ -152,9 +152,9 @@ Class BDP_MapEnhancer : LevelPostProcessor
 				AddThing(25868, (-428, 1268, 999), 90);
 				AddThing(25868, (-432, 880, 999), 90);
 				//Console.printf("%s", levelpostprocessor.getthingcount());
+				}
 				
-				
-				If(CVar.GetCvar("BD_PSXMonsters").getint() == 1)
+				If(bd_PSXMonsters)
 				{
 				//PSX
 				
@@ -165,7 +165,6 @@ Class BDP_MapEnhancer : LevelPostProcessor
 				AddThing(58,(-800,1248,999),270,MODES_ALL | MTF_AMBUSH);
 				}
 				
-				}
 				Break;
 			
 			//e1m3
@@ -454,7 +453,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYPHO",TexMan.Type_Any),TexMan.CheckForTexture("SKYPHO",TexMan.Type_Any));
-					ReplaceSectorTexture(31, Sector.ceiling, "BDBLOOD1");
+					ReplaceSectorTexture(31, Sector.ceiling, "BLOOD1");
 					levellocals.ReplaceTextures("BROWNHUG", "CLIFF05B",0);
 					//levellocals.ReplaceTextures("BROWN1", "CLIFF05B",0);
 					
@@ -754,8 +753,6 @@ Class BDP_MapEnhancer : LevelPostProcessor
 					//levellocals.ReplaceTextures("CEIL3_5", "CEMENTW9", 0);
 					levellocals.ReplaceTextures("STEP6", "LIT05S", 0);
 					levellocals.ReplaceTextures("STEP5", "LIT05S", 0);
-
-					LevelLocals.ReplaceTextures ("BDNUKE1", "BDBLOOD1",0);
 
 					AddThing(25855, (-3184, -112, -999), 80);
 					AddThing(25855, (-2960, -112, -999), 80);
@@ -2085,6 +2082,24 @@ Class BDP_MapEnhancer : LevelPostProcessor
 						Level.Lines[i].alpha = 0.5;
 						SetLineFlags(i, Line.ML_BLOCKING);
 					}
+					for(int i = 1113; i < 1117; i++)
+					{
+						SetLineFlags(i, Line.ML_BLOCKING);
+					}
+					SetLineSpecial(1051, Floor_RaiseToNearest, 36, 8);
+					SetLineActivation(1051, SPAC_Cross);
+					SetLineSpecial(1052, Floor_RaiseToNearest, 36, 8);
+					SetLineActivation(1052, SPAC_Cross);
+					SetLineSpecial(1064, Floor_RaiseToNearest, 36, 8);
+					SetLineActivation(1064, SPAC_Cross);
+					SetLineSpecial(1065, Floor_RaiseToNearest, 36, 8);
+					SetLineActivation(1065, SPAC_Cross);
+					SetLineSpecial(1075, Floor_RaiseToNearest, 36, 8);
+					SetLineActivation(1075, SPAC_Cross);
+					SetLineSpecial(1077, Floor_RaiseToNearest, 36, 8);
+					SetLineActivation(1077, SPAC_Cross);
+					SetLineSpecial(1079, Floor_RaiseToNearest, 36, 8);
+					SetLineActivation(1079, SPAC_Cross);
 				}
 				Break;
 
@@ -2093,11 +2108,11 @@ Class BDP_MapEnhancer : LevelPostProcessor
 				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYHELF",TexMan.Type_Any),TexMan.CheckForTexture("SKYHELF",TexMan.Type_Any));
-					levellocals.ReplaceTextures("BIGDOOR6", "SPCDOOR3",0);
-					levellocals.ReplaceTextures("BLOOD3", "SFLR6_4",0);
+					//levellocals.ReplaceTextures("BLOOD3", "SFLR6_4",0);
 					levellocals.ReplaceTextures("RROCK08", "F_SKY1",0);
-					levellocals.ReplaceTextures("BDSLIME1", "BDBLOOD1",0);
-					levellocals.ReplaceTextures("BDSFALL1", "BDBFALL1",0);
+					levellocals.ReplaceTextures("SLIME08", "BLOOD1",0);
+					levellocals.ReplaceTextures("SFALL4", "BFALL1",0);
+					levellocals.ReplaceTextures("PIPE6", "PIPE1",0);
 					level.lines[16].sethealth(999999);
 					level.lines[22].sethealth(999999);
 					level.lines[21].sethealth(999999);
@@ -2106,6 +2121,13 @@ Class BDP_MapEnhancer : LevelPostProcessor
 					level.lines[3].sethealth(999999);
 					level.lines[6].sethealth(999999);
 					//OffsetSectorPlane(9, Sector.ceiling, -32); //this breaks the map
+					SetVertex(0, 2496, 1408);
+					SetVertex(13, 2496, 1406);
+					SetVertex(15, 2496, 1410);
+					double scalefac = 256.0/264;
+					level.lines[0].sidedef[Line.front].SetTextureXScale(Side.mid, scalefac);
+					level.lines[13].sidedef[Line.front].SetTextureXScale(Side.mid, scalefac);
+					level.lines[60].sidedef[Line.front].SetTextureXScale(Side.mid, scalefac);
 					
 					SetThingEdNum(0,26014);
 				}
@@ -2656,7 +2678,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYEAR4",TexMan.Type_Any),TexMan.CheckForTexture("SKYEAR4",TexMan.Type_Any));
-					levellocals.ReplaceTextures("BDSLIME1", "BDFWATER",0);
+					levellocals.ReplaceTextures("SLIME05", "FWATER1",0);
 					levellocals.ReplaceTextures("A-BROWN4", "NEWDOR1",0);
 
 
