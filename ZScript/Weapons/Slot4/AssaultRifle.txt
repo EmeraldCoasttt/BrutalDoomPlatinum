@@ -293,8 +293,7 @@ class BDP_AssaultRifle : BDP_Weapon
 		TNT1 A 0 A_RefireDX("AltFire", true);
 		Goto Ready;
 	NoAmmo:
-		TNT1 A 0 A_StartSound("weapons/empty", 3);
-		TNT1 A 0 A_AutoReloadMag();
+		TNT1 A 0 A_DryFire();
 		TNT1 A 0
 		{
 			if(invoker.altselected)
