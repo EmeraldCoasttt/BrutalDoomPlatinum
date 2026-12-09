@@ -19,7 +19,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 		Console.printf("%s", level.getchecksum());
 		
 		//global texture changes
-		If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+		If(!bd_disablemapenhancements)
 		{
 			levellocals.ReplaceTextures("STEP1", "BDSTEP1", TexMan.NOT_FLAT);
 		}
@@ -32,7 +32,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 			//doom
 			case '3cb5fae83b470a9accd9b9b2102447df':
 				
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) {
+				If(!bd_disablemapenhancements) {
 				Levellocals.ChangeSky(TexMan.CheckForTexture("SKYPHO",TexMan.Type_Any),TexMan.CheckForTexture("SKYPHO",TexMan.Type_Any));
 				levellocals.ReplaceTextures("FLOOR7_1", "MFLR8_2",0);
 				levellocals.ReplaceTextures("BROWN144", "CLIFF05B",0);
@@ -100,7 +100,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 			
 				//SetThingEdNum(184,25871);
 			
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) {
+				If(!bd_disablemapenhancements) {
 				Levellocals.ChangeSky(TexMan.CheckForTexture("SKYPHO",TexMan.Type_Any),TexMan.CheckForTexture("SKYPHO",TexMan.Type_Any));
 				LevelLocals.ReplaceTextures("FLOOR7_1", "MFLR8_2",0);
 				LevelLocals.ReplaceTextures("BROWN144", "CLIFF05B",0);
@@ -170,7 +170,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 			
 			//e1m3
 			case 'c7ff2282bc606ffb28ddcb90357094e6':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) {
+				If(!bd_disablemapenhancements) {
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYPHO",TexMan.Type_Any),TexMan.CheckForTexture("SKYPHO",TexMan.Type_Any));
 					LevelLocals.ReplaceTextures("FLOOR7_1", "FLOOR4_8",0);
 					LevelLocals.ReplaceTextures("BROWN144", "CLIFF05B",0);
@@ -201,7 +201,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 			//e1m9
 			case '1dbf91738492fb0e29836a2d66406cf1':
 			
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) {
+				If(!bd_disablemapenhancements) {
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYPHO",TexMan.Type_Any),TexMan.CheckForTexture("SKYPHO",TexMan.Type_Any));
 					//Levellocals.ReplaceTextures("CEIL3_5", "LITGEN8",0);
 					Levellocals.ReplaceTextures("BROWN96", "METAL24", TexMan.NOT_BOTTOM);
@@ -225,7 +225,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 					AddThing(2013,(-320,1088,-999),270);
 				}
 				
-				If(CVar.GetCvar("BD_PSXMonsters").getint() == 1)
+				If(bd_PSXMonsters)
 				{
 					AddThing(71, (2464, 544, -999), 270);
 					SetThingEdNum(201,71);
@@ -235,7 +235,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 			//e1m4
 			case '5b26545ff21b051ca06d389ce535684c':
 			case '98c7334bf5686a331d1e72a5390a5903':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYPHO",TexMan.Type_Any),TexMan.CheckForTexture("SKYPHO",TexMan.Type_Any));
 					
@@ -275,7 +275,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 					setwalltexture(705,line.back,side.mid,"BRNSMALC");
 					
 				}
-				If(CVar.GetCvar("BD_PSXMonsters").getint() == 1)
+				If(bd_PSXMonsters)
 				{
 					AddThing(71, (-672, 672, -999), 0);
 					AddThing(71, (-928, 800, -999), 270);
@@ -284,7 +284,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 				
 			//e1m5
 			case '66d8e54b173041f981a11cce766c4215':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYPHO",TexMan.Type_Any),TexMan.CheckForTexture("SKYPHO",TexMan.Type_Any));
 					
@@ -336,7 +336,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 					SetLineFlags(282, Line.ML_BLOCKING);
 				}
 				
-				If(CVar.GetCvar("BD_PSXMonsters").getint() == 1)
+				If(bd_PSXMonsters)
 				{
 					SetThingEdNum(161,25942);
 					SetThingEdNum(267,25942);
@@ -348,7 +348,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 			
 			//e1m6
 			case '5faa25f5a6aab3409cae0af87f910341':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYPHO",TexMan.Type_Any),TexMan.CheckForTexture("SKYPHO",TexMan.Type_Any));
 					levellocals.ReplaceTextures("FLAT5_5", "METAL54",0);
@@ -367,7 +367,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 					levellocals.ReplaceTextures("FLOOR7_1", "MFLR8_2",0);
 					
 				}
-				If(CVar.GetCvar("BD_PSXMonsters").getint() == 1)
+				If(bd_PSXMonsters)
 				{
 					SetThingEdNum(40,25942);
 					SetThingEdNum(41,25942);
@@ -383,7 +383,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 				
 			//e1m7
 			case '9007f68e7f351a5758198933336f6b9f':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYPHO",TexMan.Type_Any),TexMan.CheckForTexture("SKYPHO",TexMan.Type_Any));
 					levellocals.ReplaceTextures("FLAT5_4", "metal56", TexMan.NOT_CEILING);
@@ -439,7 +439,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 					
 					
 				}
-				If(CVar.GetCvar("BD_PSXMonsters").getint() == 1)
+				If(bd_PSXMonsters)
 				{
 					SetThingEdNum(205,25942);
 					SetThingEdNum(319,25942);
@@ -451,7 +451,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 				
 			//e1m8
 			case '058fb092ea1b70da1e3cbf501c4a91a1':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYPHO",TexMan.Type_Any),TexMan.CheckForTexture("SKYPHO",TexMan.Type_Any));
 					ReplaceSectorTexture(31, Sector.ceiling, "BDBLOOD1");
@@ -480,7 +480,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 					SetThingEdNum(59,25948);
 				}
 				
-				If(CVar.GetCvar("BD_PSXMonsters").getint() == 1)
+				If(bd_PSXMonsters)
 				{
 					
 					
@@ -503,7 +503,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//e2m2
 			case 'a24fe135d5b6fd427fe27bef89717a65':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYDEI",TexMan.Type_Any),TexMan.CheckForTexture("SKYDEI",TexMan.Type_Any));
 					levellocals.ReplaceTextures("WOOD1", "STARBR2", 0);
@@ -551,7 +551,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//e2m3
 			case '918436b3c2d0ad4f2c108183414b4612':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYDEI",TexMan.Type_Any),TexMan.CheckForTexture("SKYDEI",TexMan.Type_Any));
 					levellocals.ReplaceTextures("WOOD1", "STARBR2", 0);
@@ -614,7 +614,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 			//e2m4
 			case '1bc04d646b32d3a3e411daf3c1a38ff8':
 			case '48f17a6455a746c1ad8ba19a50758d0f':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYDEI",TexMan.Type_Any),TexMan.CheckForTexture("SKYDEI",TexMan.Type_Any));
 					levellocals.ReplaceTextures("CEIL3_5", "LITGEN8", TexMan.NOT_FLOOR);
@@ -697,7 +697,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//e2m5
 			case '99c580ad8fabe923cab485cb7f3c5e5d':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYDE2",TexMan.Type_Any),TexMan.CheckForTexture("SKYDE2",TexMan.Type_Any));
 					//levellocals.ReplaceTextures("STARTAN3", "W_LAB3", 0);
@@ -782,7 +782,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//e2m6
 			case '3838ab29292587a7ee3ca71e7040868d':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYDEI",TexMan.Type_Any),TexMan.CheckForTexture("SKYDEI",TexMan.Type_Any));
 					levellocals.ReplaceTextures("FLAT18", "FLOOR6_1", 0);
@@ -824,7 +824,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//e2m7
 			case '8590f489879870c098cd7029c3187159':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYDEI",TexMan.Type_Any),TexMan.CheckForTexture("SKYDEI",TexMan.Type_Any));
 					levellocals.ReplaceTextures("BROWN1", "BUNKER07", 0);
@@ -844,7 +844,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//e2m8
 			case 'effe91df41ad41f6973c06f0ad67ddb9':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYDEI",TexMan.Type_Any),TexMan.CheckForTexture("SKYDEI",TexMan.Type_Any));
 
@@ -854,7 +854,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//e3m1
 			case 'c4a89a481a32bfeddeb82e818f2bdec5':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYHELF",TexMan.Type_Any),TexMan.CheckForTexture("SKYHELF",TexMan.Type_Any));
 					OffsetSectorPlane(30, Sector.ceiling, 64);
@@ -887,7 +887,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//e3m2
 			case 'bbdc4253ae277da5fce2f19561627496':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYHELF",TexMan.Type_Any),TexMan.CheckForTexture("SKYHELF",TexMan.Type_Any));
 				}
@@ -895,7 +895,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//e3m3
 			case 'f951882cb5a8def910f0ed966a1054c5':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYHELF",TexMan.Type_Any),TexMan.CheckForTexture("SKYHELF",TexMan.Type_Any));
 					levellocals.ReplaceTextures("SLADWALL", "BDHEL03", 0);
@@ -971,7 +971,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//e3m4
 			case '2b65cb046ea40d2e44576949381769ca':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYHELF",TexMan.Type_Any),TexMan.CheckForTexture("SKYHELF",TexMan.Type_Any));
 					levellocals.ReplaceTextures("GSTSATYR", "BDHEL10", 0);
@@ -1029,7 +1029,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//e3m5
 			case '100106c75157b7decb0dcad2a59c1919':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYHELF",TexMan.Type_Any),TexMan.CheckForTexture("SKYHELF",TexMan.Type_Any));
 
@@ -1046,7 +1046,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//e3m6
 			case '2baf49b4cc36155b60b5330660ac0976':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYHELF",TexMan.Type_Any),TexMan.CheckForTexture("SKYHELF",TexMan.Type_Any));
 					levellocals.ReplaceTextures("FIREBLU1", "FLAT5_7", 0);
@@ -1081,7 +1081,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//e3m7
 			case '5ac51ca9f1b57d4538049422a5e37291':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYHELF",TexMan.Type_Any),TexMan.CheckForTexture("SKYHELF",TexMan.Type_Any));
 					levellocals.ReplaceTextures("CEIL4_2", "F_SKY1", 0);
@@ -1097,7 +1097,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//e3m8
 			case 'ef128313112110ed6c1549af96af26c9':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYHELF",TexMan.Type_Any),TexMan.CheckForTexture("SKYHELF",TexMan.Type_Any));
 					SetThingEdNum(5,2547);
@@ -1111,7 +1111,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//e4m1
 			case 'da0c8281ac70eec31127c228bcd7fe2c':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					//AddThing(26024, (808, -156, 0), 270);
 				}
@@ -1119,7 +1119,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//e4m8
 			case '2dc939e508ab8eb68af79d5b60568711':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					SetThingEdNum(40,2548);
 				}
@@ -1127,7 +1127,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//e3m9
 			case 'fe97dcb9e6235fb3c52ae7c143160d73':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYHELF",TexMan.Type_Any),TexMan.CheckForTexture("SKYHELF",TexMan.Type_Any));
 					OffsetSectorPlane(15, Sector.ceiling, 64);
@@ -1165,7 +1165,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 			
 			//e5m3
 			case '3417a4859c8fece797c9daa715d14d63':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) {
+				If(!bd_disablemapenhancements) {
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SIGCAV",TexMan.Type_Any),TexMan.CheckForTexture("SIGCAV",TexMan.Type_Any));
 					
 				}
@@ -1173,7 +1173,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 				Break;
 			//e5m4
 			case 'aebf219bf02aaec549ba3ef8cb3f715b':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) {
+				If(!bd_disablemapenhancements) {
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SIGCAV",TexMan.Type_Any),TexMan.CheckForTexture("SIGCAV",TexMan.Type_Any));
 					
 				}
@@ -1181,7 +1181,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 				Break;
 			//e5m5
 			case '4e5d482364f6f787cb8efc17bde5d64d':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) {
+				If(!bd_disablemapenhancements) {
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SIGCAV",TexMan.Type_Any),TexMan.CheckForTexture("SIGCAV",TexMan.Type_Any));
 					
 				}
@@ -1189,7 +1189,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 				Break;
 			//e5m6
 			case 'eb984250d4935e93c265ae8c8455560f':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) {
+				If(!bd_disablemapenhancements) {
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SIGCAV",TexMan.Type_Any),TexMan.CheckForTexture("SIGCAV",TexMan.Type_Any));
 					
 				}
@@ -1197,7 +1197,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 				Break;
 			//e5m7
 			case '8c35efba700537035c84f5e1ad35c064':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) {
+				If(!bd_disablemapenhancements) {
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SIGCAV",TexMan.Type_Any),TexMan.CheckForTexture("SIGCAV",TexMan.Type_Any));
 					
 				}
@@ -1205,7 +1205,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 				Break;
 			//e5m8
 			case '6ead80da1f30b4b3546fa294eef9f87c':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) {
+				If(!bd_disablemapenhancements) {
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SIGCAV",TexMan.Type_Any),TexMan.CheckForTexture("SIGCAV",TexMan.Type_Any));
 					
 				}
@@ -1213,7 +1213,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 				Break;
 			//e5m9
 			case '2a6b4d277f526bfb3adb122609feead7':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) {
+				If(!bd_disablemapenhancements) {
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SIGCAV",TexMan.Type_Any),TexMan.CheckForTexture("SIGCAV",TexMan.Type_Any));
 					
 				}
@@ -1223,7 +1223,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 			//DOOM II
 			//map01
 			case '3c9902e376cca1e9c3be8763bdc21df5':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYEAR5",TexMan.Type_Any),TexMan.CheckForTexture("SKYEAR5",TexMan.Type_Any));
 					levellocals.ReplaceTextures("CEMENT9", "TANROCK5",0);
@@ -1289,7 +1289,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//map02
 			case 'ab24ae6e2cb13cbdd04600a4d37f9189':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYEAR5",TexMan.Type_Any),TexMan.CheckForTexture("SKYEAR5",TexMan.Type_Any));
 					levellocals.ReplaceTextures("CEMENT9", "TANROCK5",0);
@@ -1343,7 +1343,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//map03
 			case '5e8679670469f92e15cf4219b5b98fef':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYEAR5",TexMan.Type_Any),TexMan.CheckForTexture("SKYEAR5",TexMan.Type_Any));
 					levellocals.ReplaceTextures ("MFLR8_2", "METAL12",0);
@@ -1370,7 +1370,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//map04
 			case 'cec791136a83eec4b91d39718bdf9d82':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYEAR5",TexMan.Type_Any),TexMan.CheckForTexture("SKYEAR5",TexMan.Type_Any));
 					levellocals.ReplaceTextures("CEMENT9", "TANROCK5",0);
@@ -1400,7 +1400,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//map05
 			case '9e061ad7fbcd7fad968c976cb4aa3b9d':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYEAR5",TexMan.Type_Any),TexMan.CheckForTexture("SKYEAR5",TexMan.Type_Any));
 					levellocals.ReplaceTextures ("BIGBRIK1", "INDUS3",0);
@@ -1439,7 +1439,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//map06
 			case '434575dcb650b4efc912efc0782c7acc':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYEAR5",TexMan.Type_Any),TexMan.CheckForTexture("SKYEAR5",TexMan.Type_Any));
 					ReplaceSectorTexture(149, Sector.ceiling, "F_SKY1");
@@ -1450,7 +1450,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//map07
 			case '291f24417fb3dd411339ae82ef9b3597':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYEAR5",TexMan.Type_Any),TexMan.CheckForTexture("SKYEAR5",TexMan.Type_Any));
 					ReplaceSectorTexture(1, Sector.floor, "SLIME15");
@@ -1496,7 +1496,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//map09
 			case '82256f04136adb2413bfc604b5f6adf3':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYEAR5",TexMan.Type_Any),TexMan.CheckForTexture("SKYEAR5",TexMan.Type_Any));
 					levellocals.ReplaceTextures ("FLOOR4_1", "FLAT10",0);
@@ -1536,7 +1536,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//map10
 			case '6c620f43705bec0abbabbf46ac3e62d2':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYEAR5",TexMan.Type_Any),TexMan.CheckForTexture("SKYEAR5",TexMan.Type_Any));
 					levellocals.ReplaceTextures ("CEIL3_3", "LITGEN8", TexMan.NOT_FLOOR);
@@ -1600,7 +1600,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 				
 			//Map11
 			case '73d9e03cee7bf1a97efd2ead86688ef8':
-			If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+			If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYEAR5",TexMan.Type_Any),TexMan.CheckForTexture("SKYEAR5",TexMan.Type_Any));
 				}
@@ -1608,7 +1608,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 	
 			//map12
 			case '1af4dec2627360a55b3eb397bc15c39d':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYCIT1",TexMan.Type_Any),TexMan.CheckForTexture("SKYCIT2",TexMan.Type_Any));
 					levellocals.ReplaceTextures("RROCK03", "JUNKY16",0);
@@ -1689,7 +1689,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//map13
 			case 'fba6547b9fd44e95671a923a066e516f':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYCIT1",TexMan.Type_Any),TexMan.CheckForTexture("SKYCIT2",TexMan.Type_Any));
 					levellocals.ReplaceTextures("MFLR8_3", "APOCTX1",0);
@@ -1774,7 +1774,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//map15
 			case '1a540ba717bf9ec85f8522594c352f2a':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYCIT1",TexMan.Type_Any),TexMan.CheckForTexture("SKYCIT2",TexMan.Type_Any));
 					levellocals.ReplaceTextures("GRASS1", "JUNKY15",0);
@@ -1864,7 +1864,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//map16
 			case '6b60f37b91309dff1cdf02e5e476210d':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYCIT1",TexMan.Type_Any),TexMan.CheckForTexture("SKYCIT2",TexMan.Type_Any));
 					levellocals.ReplaceTextures("BIGDOOR6", "SPCDOOR3",0);
@@ -1953,7 +1953,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//map18
 			case '0d491365c1b88b7d1b603890100dd03e':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYCITH",TexMan.Type_Any),TexMan.CheckForTexture("SKYCITH",TexMan.Type_Any));
 					levellocals.ReplaceTextures("RROCK20", "GRASS3",0);
@@ -1985,7 +1985,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//map19
 			case 'b5506b1e8f2fc272ad0c77b9e0df5491':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYCITH",TexMan.Type_Any),TexMan.CheckForTexture("SKYCITH",TexMan.Type_Any));
 					
@@ -1996,7 +1996,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 			//map20
 			case '8898f5ec9cbdcd98019a1bc1bf892a8a':
 			case 'f42dbba1898907accf63215d2ba5630d':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYCITH",TexMan.Type_Any),TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any));
 					levellocals.ReplaceTextures("BIGDOOR6", "NEWDOR4",0);
@@ -2025,7 +2025,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//map24
 			case '3eff15c64a03b36e8e47926c6df9ef70':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any),TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any));
 					levellocals.ReplaceTextures("CEIL5_1", "F_SKY1", TexMan.NOT_FLOOR);
@@ -2037,7 +2037,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//map25
 			case '94893a0dc429a22adc4b3a73da537e16':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any),TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any));
 					levellocals.ReplaceTextures("FLAT5_5", "F_SKY1", TexMan.NOT_FLOOR);
@@ -2052,7 +2052,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//map26
 			case '1037366026aab4b0cf11bab27db90e4e':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any),TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any));
 				}
@@ -2060,7 +2060,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//map27
 			case '110f84de041052b59307faf0293e6bc0':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any),TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any));
 				}
@@ -2068,7 +2068,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//map28
 			case '84bb2c8ed2343c91136b87f1832e7ca5':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any),TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any));
 				}
@@ -2076,7 +2076,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//map29
 			case '20251eda21b2f2ecf6ff5b8bbc00b26c':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any),TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any));
 					for(int i = 1127; i < 1130; i++)
@@ -2090,7 +2090,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//map30
 			case '5eecd88f4491f516d590ce4bbf45f532':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYHELF",TexMan.Type_Any),TexMan.CheckForTexture("SKYHELF",TexMan.Type_Any));
 					levellocals.ReplaceTextures("BIGDOOR6", "SPCDOOR3",0);
@@ -2113,7 +2113,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//map32
 			case 'aa4ca3fc891d13821accabd836e29eb5':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0) 
+				If(!bd_disablemapenhancements) 
 				{
 					//AddThing(26026, (448,8168,0),0);
 				}
@@ -2121,7 +2121,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//TNT map01
 			case '8391b0eb996c55b5ed4343d18b8ad2c8':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYIJ1",TexMan.Type_Any),TexMan.CheckForTexture("SKYIJ1",TexMan.Type_Any));
 					levellocals.ReplaceTextures("BROWNHUG", "TANROCK5", 0);
@@ -2163,7 +2163,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//TNT map02
 			case 'ba0f19e30dc166573e5b58a4efcb4d45':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYIJ1",TexMan.Type_Any),TexMan.CheckForTexture("SKYIJ1",TexMan.Type_Any));
 					levellocals.ReplaceTextures("TANROCK5", "BRICK9", 0);
@@ -2194,7 +2194,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//TNT map03
 			case '875aef88a5443843761bfbd386500c7b':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYIJ1",TexMan.Type_Any),TexMan.CheckForTexture("SKYIJ1",TexMan.Type_Any));
 					levellocals.ReplaceTextures("BIGBRIK1", "INDUS3", 0);
@@ -2217,7 +2217,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//TNT map04
 			case '36f32ed4632e036bde6471162e966031':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYIJ1",TexMan.Type_Any),TexMan.CheckForTexture("SKYIJ1",TexMan.Type_Any));
 					levellocals.ReplaceTextures("BIGBRIK1", "INDUS3", 0);
@@ -2240,7 +2240,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//TNT map05
 			case '4596ec72ef76a3e8c97a9e2179bb81d7':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYIJ1",TexMan.Type_Any),TexMan.CheckForTexture("SKYIJ1",TexMan.Type_Any));
 					levellocals.ReplaceTextures("BIGBRIK1", "INDUS3", 0);
@@ -2269,7 +2269,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//TNT map06
 			case '214beb43049644432b10dafa88b184b6':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYIJ1",TexMan.Type_Any),TexMan.CheckForTexture("SKYIJ1",TexMan.Type_Any));
 					levellocals.ReplaceTextures("BIGDOOR1", "TNTDOOR1", 0);
@@ -2287,7 +2287,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//TNT map07
 			case '0f898f0688aecd42f2cd102fae06f271':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYIJ1",TexMan.Type_Any),TexMan.CheckForTexture("SKYIJ1",TexMan.Type_Any));
 					levellocals.ReplaceTextures("BIGDOOR1", "TNTDOOR1", 0);
@@ -2308,7 +2308,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//TNT map08
 			case '1e785e841a5247b6223c042ec712ebb3':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYIJ1",TexMan.Type_Any),TexMan.CheckForTexture("SKYIJ1",TexMan.Type_Any));
 					levellocals.ReplaceTextures("BIGDOOR1", "TNTDOOR1", 0);
@@ -2329,7 +2329,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//TNT map09
 			case '5f8027c2a807bba0f479e25a585addc3':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYIJ1",TexMan.Type_Any),TexMan.CheckForTexture("SKYIJ1",TexMan.Type_Any));
 					levellocals.ReplaceTextures("BROWNHUG", "TANROCK5", 0);
@@ -2352,7 +2352,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//TNT map10
 			case 'd32ec3ae02ef4c190c8a228411ce605e':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYIJ1",TexMan.Type_Any),TexMan.CheckForTexture("SKYIJ1",TexMan.Type_Any));
 					levellocals.ReplaceTextures("BIGDOOR1", "TNTDOOR1", 0);
@@ -2373,7 +2373,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//TNT map11
 			case '92125345fff3309ebcc9b2f7e064d67c':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYIJ1",TexMan.Type_Any),TexMan.CheckForTexture("SKYIJ1",TexMan.Type_Any));
 					levellocals.ReplaceTextures("BIGDOOR1", "TNTDOOR1", 0);
@@ -2394,7 +2394,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//TNT map12
 			case '0907599466da895ce8b3b2508cc4f7ab':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYIJ2",TexMan.Type_Any),TexMan.CheckForTexture("SKYIJ2",TexMan.Type_Any));
 					levellocals.ReplaceTextures("BIGDOOR1", "TNTDOOR1", 0);
@@ -2413,7 +2413,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//TNT map13
 			case '18e6ad88b7df0e27cb20d76f82fcd299':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYIJ2",TexMan.Type_Any),TexMan.CheckForTexture("SKYIJ2",TexMan.Type_Any));
 					levellocals.ReplaceTextures("BIGDOOR1", "TNTDOOR1", 0);
@@ -2429,7 +2429,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//TNT map14
 			case '1cd346aaf457e4a963c0fa68b72b24bb':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYIJ2",TexMan.Type_Any),TexMan.CheckForTexture("SKYIJ2",TexMan.Type_Any));
 					levellocals.ReplaceTextures("BIGDOOR1", "TNTDOOR1", 0);
@@ -2444,7 +2444,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//TNT map15
 			case 'dfc18b92bf3e8142b8684ecd8bd2ef06':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYIJ2",TexMan.Type_Any),TexMan.CheckForTexture("SKYIJ2",TexMan.Type_Any));
 					levellocals.ReplaceTextures("BIGDOOR1", "TNTDOOR1", 0);
@@ -2463,7 +2463,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//TNT map16
 			case '43c1f1e68b3c4bdf9412f7a1335b5ec1':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYIJ2",TexMan.Type_Any),TexMan.CheckForTexture("SKYIJ2",TexMan.Type_Any));
 					levellocals.ReplaceTextures("BIGDOOR1", "TNTDOOR1", 0);
@@ -2478,7 +2478,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//TNT map17
 			case '8d59f49ecdbfc95a1b857dd541c98b22':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYIJ2",TexMan.Type_Any),TexMan.CheckForTexture("SKYIJ2",TexMan.Type_Any));
 					levellocals.ReplaceTextures("BIGDOOR1", "TNTDOOR1", 0);
@@ -2493,7 +2493,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//TNT map18
 			case 'c4f0e8897b7dded102edb0d81d53227a':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYIJ2",TexMan.Type_Any),TexMan.CheckForTexture("SKYIJ2",TexMan.Type_Any));
 					levellocals.ReplaceTextures("BIGDOOR1", "TNTDOOR1", 0);
@@ -2508,7 +2508,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//TNT map19
 			case '6c735d5a4efb205c012e24491462eb43':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYIJ2",TexMan.Type_Any),TexMan.CheckForTexture("SKYIJ2",TexMan.Type_Any));
 					levellocals.ReplaceTextures("BIGDOOR1", "TNTDOOR1", 0);
@@ -2523,7 +2523,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//TNT map20
 			case 'a119c0b1e5fe7e2eb069deca3fd3ba46':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYIJ2",TexMan.Type_Any),TexMan.CheckForTexture("SKYIJ2",TexMan.Type_Any));
 					levellocals.ReplaceTextures("BIGDOOR1", "TNTDOOR1", 0);
@@ -2538,7 +2538,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//TNT map21
 			case '55c8da7b531ae47014ad73fff4687a36':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYIJ2",TexMan.Type_Any),TexMan.CheckForTexture("SKYIJ2",TexMan.Type_Any));
 					levellocals.ReplaceTextures("BIGDOOR1", "TNTDOOR1", 0);
@@ -2553,7 +2553,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//TNT map22
 			case 'f89d8aa656ce772b3ac7f0d17193dd58':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYIJ2",TexMan.Type_Any),TexMan.CheckForTexture("SKYIJ2",TexMan.Type_Any));
 					levellocals.ReplaceTextures("BIGDOOR1", "TNTDOOR1", 0);
@@ -2568,7 +2568,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//TNT map23
 			case 'fc02516ee32c991542e3fd92dae7420b':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYIJ2",TexMan.Type_Any),TexMan.CheckForTexture("SKYIJ2",TexMan.Type_Any));
 					levellocals.ReplaceTextures("BIGDOOR1", "TNTDOOR1", 0);
@@ -2583,7 +2583,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//TNT map24
 			case '82c1907a76479d94a4ff8869d492b266':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYIJ2",TexMan.Type_Any),TexMan.CheckForTexture("SKYIJ2",TexMan.Type_Any));
 					levellocals.ReplaceTextures("BIGDOOR1", "TNTDOOR1", 0);
@@ -2598,7 +2598,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//TNT map25
 			case '1d01e5f4a316d723eee7d9d3e620cb80':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any),TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any));
 				}
@@ -2606,7 +2606,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//TNT map26
 			case 'e7b4e2612cbf804f8e8bd292ca4fa926':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any),TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any));
 				}
@@ -2614,7 +2614,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//TNT map27
 			case '603032bbf28c9347784536022b3c5cbe':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any),TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any));
 				}
@@ -2622,7 +2622,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//TNT map28
 			case '344bdbde689b2e726de5790dd7c84bca':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any),TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any));
 				}
@@ -2630,7 +2630,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//TNT map29
 			case '2c4a3356c5eb3526d2c72a4aa4b18a36':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any),TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any));
 				}
@@ -2638,7 +2638,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//TNT map30
 			case '42b68b84ff8e55f264c31e6f4cfea82d':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any),TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any));
 					level.lines[593].sethealth(999999);
@@ -2653,7 +2653,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//Plutonia map01
 			case 'acf8b3fa7f972ff969127ab920c6c12d':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYEAR4",TexMan.Type_Any),TexMan.CheckForTexture("SKYEAR4",TexMan.Type_Any));
 					levellocals.ReplaceTextures("BDSLIME1", "BDFWATER",0);
@@ -2806,7 +2806,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//Plutonia map02
 			case 'f28e723bdd820d5de94448e238f5dbba':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYEAR4",TexMan.Type_Any),TexMan.CheckForTexture("SKYEAR4",TexMan.Type_Any));
 					levellocals.ReplaceTextures("ROCK5", "CLIFF05C",0);
@@ -2857,7 +2857,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//Plutonia map03
 			case '6ac6c0f6a58b7be6c075fe90af859325':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYEAR4",TexMan.Type_Any),TexMan.CheckForTexture("SKYEAR4",TexMan.Type_Any));
 					levellocals.ReplaceTextures("SLIME05", "SLIME01",0);
@@ -2868,7 +2868,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//Plutonia map04
 			case '9badae6a69d83d143698b953647c4da3':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYEAR4",TexMan.Type_Any),TexMan.CheckForTexture("SKYEAR4",TexMan.Type_Any));
 					levellocals.ReplaceTextures("METAL", "BSTONE1",0);
@@ -2901,7 +2901,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//Plutonia map05
 			case 'eb0d04aeb2841d5225caa576d7300d43':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYEAR4",TexMan.Type_Any),TexMan.CheckForTexture("SKYEAR4",TexMan.Type_Any));
 
@@ -2933,7 +2933,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//Plutonia map06
 			case 'cc2c4d88729a8ba4b6d8a093c9d4e80d':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYEAR4",TexMan.Type_Any),TexMan.CheckForTexture("SKYEAR4",TexMan.Type_Any));
 
@@ -2955,7 +2955,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//Plutonia map07
 			case '8cc227c18a4639997547356c6a49fae8':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYEAR4",TexMan.Type_Any),TexMan.CheckForTexture("SKYEAR4",TexMan.Type_Any));
 
@@ -2988,7 +2988,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//Plutonia map29
 			case '850ac6d62f0ac57a4dd7ebc2689ac38e':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYCITH",TexMan.Type_Any),TexMan.CheckForTexture("SKYCITH",TexMan.Type_Any));
 					levellocals.ReplaceTextures("BIGDOOR6", "NEWDOR4",0);
@@ -3004,7 +3004,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//Plutonia map30
 			case '279bb50468fe9f5b36c6d821e4902369':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any),TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any));
 					//AddThing(26014,(-3648,5760,-999),0);
@@ -3021,7 +3021,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 
 			//Plutonia map32
 			case 'd5f64e02679a81b82006af34a6a8eac3':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					//AddThing(26027,(-2736,672,-999),0);
 				}
@@ -3032,7 +3032,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 				
 			//NERVE map01
 			case '3843b06a279eb9cedc18c30cf32074c2':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYEAR3",TexMan.Type_Any),TexMan.CheckForTexture("SKYEAR3",TexMan.Type_Any));
 					AddThing(26028, (0, 0, 0), 0);
@@ -3040,7 +3040,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 				Break;
 			//NERVE map02
 			case '3262c22dd1532df4dfcfeeb6ae0e11bb':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYEAR3",TexMan.Type_Any),TexMan.CheckForTexture("SKYEAR3",TexMan.Type_Any));
 					AddThing(26015, (0, 0, 0), 0);
@@ -3048,7 +3048,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 				Break;
 			//NERVE map03
 			case 'b2c6635ec41da8d96065166b0e14e78e':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYEAR7",TexMan.Type_Any),TexMan.CheckForTexture("SKYEAR7",TexMan.Type_Any));
 					//AddThing(26015, (0, 0, 0), 0);
@@ -3056,14 +3056,14 @@ Class BDP_MapEnhancer : LevelPostProcessor
 				Break;
 			//NERVE map04
 			case 'ff635fb9a2f076566299910f8c78f707':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any),TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any));
 					}
 				Break;
 			//NERVE map05
 			case '7e0e3d6e3643082b86c153cc04a0d1d1':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any),TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any));
 					}
@@ -3071,7 +3071,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 				
 			//NERVE map06
 			case 'c7471af46cfda07ba0eb5c4d4de2e136':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any),TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any));
 					}
@@ -3079,7 +3079,7 @@ Class BDP_MapEnhancer : LevelPostProcessor
 				
 			//NERVE map07
 			case '047991bb81f9790b69c25b020df8b25c':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any),TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any));
 					}
@@ -3087,14 +3087,14 @@ Class BDP_MapEnhancer : LevelPostProcessor
 				
 			//NERVE map08
 			case '7eb864a03948c3f918f9223b2d1f8911':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any),TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any));
 					}
 				Break;
 			//NERVE map09
 			case 'fde03d8f2d3d8e37483fc4589b3d54e9':
-				If(Cvar.getcvar("bd_disablemapenhancements").getint() == 0)
+				If(!bd_disablemapenhancements)
 				{
 					Levellocals.ChangeSky(TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any),TexMan.CheckForTexture("SKYHEL",TexMan.Type_Any));
 					}

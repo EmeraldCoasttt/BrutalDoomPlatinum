@@ -21,9 +21,9 @@ server int bd_disablescanner = 0;
 
 server int bd_allmapdx = 0;
 
-server int bd_disablemapenhancements = 0;
+server bool bd_disablemapenhancements = false;
 
-server int bd_PSXMonsters = 1;
+server bool bd_PSXMonsters = true;
 
 server int bd_disablenewguns = 0;
 
