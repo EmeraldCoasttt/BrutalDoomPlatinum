@@ -153,7 +153,7 @@ class BDP_AssaultShotgun : BDP_Weapon
 		TNT1 A 0 A_Lower();
 		Wait;
 	Respect:
-		TNT1 A 1 A_SetCrosshairDX("ASGRet",650);
+		TNT1 A 1 A_SetCrosshairDX("SGUNRet",600);
 		A12S DCB 1 A_WeaponReadyDX();
 		A12R AB 1 A_WeaponReadyDX();
 		A13R C 1 A_WeaponReadyDX();
