@@ -348,11 +348,18 @@ class BDP_IceToken : Inventory
 	int freezeLevel;
 	bool frozen;
 	
+	override void DoEffect()
+	{
+		if(frozen || level.IsFrozen()) return;
+		freezeLevel--;
+		if(freezeLevel < 1) Destroy();
+	}
+	
 	void AddFreezeLevel(int damage)
 	{
 		freezeLevel += damage;
 		let monst = BDP_Actor(owner);
-		if(!monst) return;
+		if(frozen || !monst) return;
 		if(freezeLevel >= monst.health * 0.2)
 		{
 			monst.SetState(monst.FindState("Death.Ice"));
