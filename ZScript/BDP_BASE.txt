@@ -937,7 +937,27 @@ Class BDP_Actor : Actor abstract {
 		}
 	}
 	
+	void A_SetFrozen()
+	{
+		sufferDeath = 'Shatter';
+		bNOPAIN = true;
+		bNOBLOOD = true;
+		if(health < 1)
+		{
+			health = default.health * 0.1;
+			height = default.height;
+			bCOUNTKILL = false;
+			bSHOOTABLE = true;
+		}
+	}
 	
+	void A_UnsetFrozen()
+	{
+		SetInventory("BDP_IceToken", 0);
+		bNOBLOOD = default.bNOBLOOD;
+		bNOPAIN = default.bNOPAIN;
+		sufferDeath = '';
+	}
 	
 	States {
 	Loadsprites:

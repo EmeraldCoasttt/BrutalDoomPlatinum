@@ -58,6 +58,11 @@ extend class BDP_Actor
 			sufferdeath = '';
 			bNOPAIN = default.bNOPAIN;
 		}
+		if(InStateSequence(curState, FindState("Death.Ice", true)) && health - ApplyDamageFactor(mod, damage) * 2 < 1)
+		{
+			mod = 'Shatter';
+			sufferdeath = '';
+		}
 		super.DamageMobj(inflictor, source, damage, mod, flags, angle);
 		return damage;
 	}
@@ -294,7 +299,7 @@ class BDP_EyeGib : BDP_BaseGib
 		+STRETCHPIXELS
 		Scale 0.6;
 		BDP_BaseGib.BloodSplashes false;
-		BounceSound "";
+		BounceSound "nashgore/gibsmall";
 		Speed 6;
 	}
 	States

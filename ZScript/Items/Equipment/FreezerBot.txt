@@ -212,23 +212,21 @@ class FreezerBot : BDP_Friend
 					actor lastTarget = target;
 					actor checkTarget;
 					array<Actor> potentialTargets;
-					array<Actor> unfrozenTargets;
 					while(targetIterator.Next())
 					{
 						checkTarget = targetIterator.thing;
 						FLineTraceData LOS;
 						LineTrace(AngleTo(checkTarget), 512, PitchTo(checkTarget), data:LOS);
-						if(checkTarget.bISMONSTER && !checkTarget.bFRIENDLY && !checkTarget.bNOTARGET && Distance3D(checkTarget) <= 512 && LOS.HitActor && LOS.HitActor == checkTarget && master.CheckSight(checkTarget) && checkTarget.health > 0 && checkTarget.CountInv("BDP_FreezerBotDebuff") < 10)
+						if(checkTarget.bISMONSTER && !checkTarget.bFRIENDLY && !checkTarget.bNOTARGET && Distance3D(checkTarget) <= 512 &&
+						LOS.HitActor && LOS.HitActor == checkTarget && master.CheckSight(checkTarget) && checkTarget.health > 0 && !InStateSequence(checkTarget.curState, checkTarget.FindState("Death.Ice", true)))
 						{
 							potentialTargets.Push(checkTarget);
-							if(checkTarget.CountInv("BDP_FreezerBotDebuff") < 5) unfrozenTargets.Push(checkTarget);
 						}
 					}
 					for(int i = 0; i < potentialTargets.Size(); i++)
 					{
 						checkTarget = potentialTargets[i];
 						bool diff;
-						if(unfrozenTargets.Size() > 0 && checkTarget.CountInv("BDP_FreezerBotDebuff") > 0) continue;
 						double targetAngle;
 						double lastTargetAngle;
 						double mAngle = master.angle % 360;
@@ -244,7 +242,7 @@ class FreezerBot : BDP_Friend
 					}
 					//console.printf("%f %f", master.angleto(target), mAngle);
 					if(target) console.printf(target.gettag());
-					if(target && target.CountInv("BDP_FreezerBotDebuff") > 5) target = null;
+					if(target && InStateSequence(target.curState, target.FindState("Death.Ice", true))) target = null;
 					else if(target) return resolvestate("Missile");
 			//}
 			A_SpawnItemEx("BlueFlareMedium", zofs:1);
@@ -275,8 +273,7 @@ class FreezerBot : BDP_Friend
 			A_FaceTarget();
 			A_SpawnItem ("BlueFlareMEdium", 0, 24);
 			//replace this with a better effect later
-			A_CustomRailgun(3, 0, "", "", RGF_SILENT|RGF_CENTERZ|RGF_NOPIERCING, 1, pufftype:"BDP_FreezerBotPuff", spawnclass:"BDP_FreezerBotTracer", spawnofs_z:GetBobOffset(), veleffect:0);
-			if(target) console.printf("%d", target.countinv("BDP_FreezerBotDebuff"));
+			A_CustomRailgun(3, 0, "", "", RGF_SILENT|RGF_CENTERZ|RGF_NOPIERCING, 1, pufftype:"CryoPuff", spawnclass:"BDP_FreezerBotTracer", spawnofs_z:GetBobOffset(), veleffect:0);
 		}
 		TNT1 A 0
 		{
@@ -289,7 +286,7 @@ class FreezerBot : BDP_Friend
 			FLineTraceData LOS;
 			if(target) LineTrace(AngleTo(target), 512, PitchTo(target), data:LOS);
 			if(magazine < 1) return findstate("Reload");
-			if(!target || Distance3D(target) > 512 || !LOS.HitActor || LOS.HitActor && LOS.HitActor != target || !master.CheckSight(target) || target.health < 1 || target.CountInv("BDP_FreezerBotDebuff") >= 10)
+			if(!target || Distance3D(target) > 512 || !LOS.HitActor || LOS.HitActor && LOS.HitActor != target || !master.CheckSight(target) || target.health < 1 || InStateSequence(target.curState, target.FindState("Death.Ice", true)))
 			{
 				return findstate("FireDone");
 			}
@@ -405,69 +402,6 @@ class BDP_LiquidNitrogen : Actor
 	Death:
 		TNT1 A 0;
 		Stop;
-	}
-}
-
-class BDP_FreezerBotPuff : Actor
-{
-	Default
-	{
-		Damagetype "Ice";
-		RenderStyle "Add";
-		Alpha 0.9;
-		Decal "IceScorchSmallest";
-		+PUFFONACTORS
-		+ALWAYSPUFF
-		+FORCEDECAL
-		+BLOODLESSIMPACT
-		+PAINLESS
-		+NODAMAGETHRUST
-	}
-	
-	override int DoSpecialDamage(Actor victim, int damage, Name damagetype)
-	{
-		victim.GiveInventory("BDP_FreezerBotDebuff", 1);
-		return damage;
-	}
-	
-	States
-	{
-	Spawn:
-	Melee:
-		TNT1 A 0 NoDelay
-		{
-			for(int i = 0; i < 3; i++) A_SpawnItemEx("MiniCryoSmoke1", 0, 0, 0, random(10, 30)*0.1, 0, random(0, 10)*0.1, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION);
-			for(int i = 0; i < 2; i++) A_SpawnItemEx("FreezerTrailSparksSmall", random(5,-5), 0, random(5,-5), random(10, 30)*0.04, 0, random(0, 10)*0.04, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION,64);
-			A_SpawnItemEx("MiniCryoSmoke1", 0, 0, 0, random(10, 30)*0.04, 0, random(0, 10)*0.04, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION,64);
-			A_SpawnItemEx ("IceShardsSpawner");
-		}
-		Stop;
-	}
-}
-
-class BDP_FreezerBotDebuff : Inventory
-{
-	Default
-	{
-		Inventory.MaxAmount 10;
-	}
-	
-	override void DoEffect()
-	{
-		Super.DoEffect();
-		double defspeed = owner.default.speed;
-		double amt = owner.CountInv("BDP_FreezerBotDebuff");
-		for(int i = 0; i < amt; i++) owner.A_SpawnItemEx("FreezerTrailSparksSmall", random(owner.radius, -owner.radius), random(owner.radius, -owner.radius), random(0, owner.height), 0, 0, 0, 0, 128, 0);
-		if(amt > 1)
-		{
-			owner.A_SetSpeed(clamp(defspeed * (1.0 - amt * 0.1), defspeed / 2.0, defspeed));
-		}
-		else
-		{
-			owner.A_SetSpeed(defspeed);
-		}
-		//console.printf("%d %.2f %.2f", amt, owner.speed, defspeed);
-		if(GetAge() > 0 && GetAge() % 35 == 0) owner.TakeInventory("BDP_FreezerBotDebuff", 1);
 	}
 }
 
