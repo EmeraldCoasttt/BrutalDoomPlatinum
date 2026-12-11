@@ -3,7 +3,7 @@ class BDP_FreezerBot : BDP_Equipment
 	Default
 	{
 		Tag "Freezer Bot";
-		Inventory.Icon "FZB1A1";
+		Inventory.Icon "FZBLB0";
 		Inventory.PickupMessage "Picked up a freezer bot.";
 		Inventory.PickupSound "freezebot/talk";
 		BDP_Equipment.Cooldown 120;
@@ -49,7 +49,7 @@ class BDP_FreezerBot : BDP_Equipment
 	States
 	{
 	Spawn:
-		FZB1 A -1;
+		FZBL B -1;
 		Stop;
 	}
 }
@@ -123,8 +123,8 @@ class FreezerBot : BDP_Friend
 		VSpeed 2;
 		FloatSpeed 3;
 		BurnHeight 0;
-		Monster;
 		Species "Marines";
+		+ISMONSTER
 		+NOBLOOD
 		+FRIENDLY
 		+FLOAT
@@ -135,17 +135,13 @@ class FreezerBot : BDP_Friend
 		+FORCEXYBILLBOARD
 		+QUICKTORETALIATE
 		+DONTHARMSPECIES
-		+FIXMAPTHINGPOS 
+		+SLIDESONWALLS
 		+LOOKALLAROUND
 		+PUSHABLE
 		+SLIDESONWALLS
 		+CANNOTPUSH
 		+DONTSPLASH
-		+FIXMAPTHINGPOS
-		+USESPECIAL
 		+SHOOTABLE
-		-COUNTKILL
-		-SOLID
 		DamageFunction 200;
 		DamageType "Ice";
 		DeathSound "freezebot/die";
@@ -165,51 +161,157 @@ class FreezerBot : BDP_Friend
 		MissileChanceMult 0.05;
 	}
 	
+	const MAG_SIZE = 50;
+	int magazine;
+	
+	override void BeginPlay()
+	{
+		super.BeginPlay();
+		magazine = MAG_SIZE;
+	}
+	
+	override void Tick()
+	{
+		super.Tick();
+		A_Stop();
+		
+		double dist = Distance2D(master);
+		double moveAccel = max(8.0, dist/8);
+		
+		if(dist > 512) bNOCLIP = true;
+		else if(dist < 128) bNOCLIP = false;
+		
+		Vector2 offsetPos = AngleToVector(master.angle + 45, CheckSight(master) ? 8 : 2);
+		Vector3 goalPos = Vec3To(master).Unit() * moveAccel;
+		goalPos.xy += offsetPos;
+		TryMove(pos.xy + goalPos.xy, 1);
+		
+		double zDist = max(8.0, abs(pos.z - (master.pos.z + 64)) / 8);
+		SetOrigin((pos.x, pos.y, clamp(master.pos.z + 64, pos.z - zDist, pos.z + zDist)), true);
+	}
+	
 	States
 	{
 	Spawn:
-		FZB1 A 0;
-		FZB1 A 0 A_PlaySound("freezebot/loop", 27,0.5,1);
-		TNT1 A 0 A_GiveInventory("TargetIsAMarine");
-		FZB1 A 2 BRIGHT
+		FZB1 A 0 NoDelay
 		{
-			A_Look();
-			A_SpawnItemEx("BlueFlareMedium", zofs:-5);
-			A_SpawnItemEx("MiniCryoSmoke1", 0, 0, -5, random(10, 30)*0.1, 0, random(0, -10)*0.3, random(-1,-360));
-			A_SpawnItemEx("FreezerTrailSparksSmall", 0, 0, -5, random(10, 30)*0.1, 0, random(0, -10)*0.3, random(-1,-360));
+			A_Stop();
+			A_PlaySound("freezebot/loop", 27,0.5,1);
+			A_GiveInventory("TargetIsAMarine");
 		}
-		Goto See;
-	See:
+	Idle:
 		FZB1 AABBCCDD 1
 		{
-			A_FriendChase();
-			A_SpawnItemEx("BlueFlareMedium", zofs:-5);
-			A_SpawnItemEx("MiniCryoSmoke1", 0, 0, -5, random(10, 30)*0.1, 0, random(0, -10)*0.3, random(-1,-360));
-			A_SpawnItemEx("FreezerTrailSparksSmall", 0, 0, -5, random(10, 30)*0.1, 0, random(0, -10)*0.3, random(-1,-360));
+			//if(target)
+			//{
+				//if(!target.bISMONSTER || target.bFRIENDLY || target.bNOTARGET|| GetDistance(true) > 512 || target.health < 1 || target.CountInv("BDP_FreezerBotDebuff") >= 5)
+				//{
+					//[nV] this is probably bad but i can't find a better way to do it.
+					//if our target is invalid, attempt to find a valid target using a blockthingsiterator.
+					BlockThingsIterator targetIterator = BlockThingsIterator.Create(self, 512);
+					actor lastTarget = target;
+					actor checkTarget;
+					array<Actor> potentialTargets;
+					array<Actor> unfrozenTargets;
+					while(targetIterator.Next())
+					{
+						checkTarget = targetIterator.thing;
+						FLineTraceData LOS;
+						LineTrace(AngleTo(checkTarget), 512, PitchTo(checkTarget), data:LOS);
+						if(checkTarget.bISMONSTER && !checkTarget.bFRIENDLY && !checkTarget.bNOTARGET && Distance3D(checkTarget) <= 512 && LOS.HitActor && LOS.HitActor == checkTarget && master.CheckSight(checkTarget) && checkTarget.health > 0 && checkTarget.CountInv("BDP_FreezerBotDebuff") < 10)
+						{
+							potentialTargets.Push(checkTarget);
+							if(checkTarget.CountInv("BDP_FreezerBotDebuff") < 5) unfrozenTargets.Push(checkTarget);
+						}
+					}
+					for(int i = 0; i < potentialTargets.Size(); i++)
+					{
+						checkTarget = potentialTargets[i];
+						bool diff;
+						if(unfrozenTargets.Size() > 0 && checkTarget.CountInv("BDP_FreezerBotDebuff") > 0) continue;
+						double targetAngle;
+						double lastTargetAngle;
+						double mAngle = master.angle % 360;
+						if(master.angle < 0 || mAngle > 180) mAngle -= 360;
+						targetAngle = abs(master.AngleTo(checkTarget) - mAngle);
+						if(lastTarget) lastTargetAngle = abs(master.AngleTo(lastTarget) - mAngle);
+						if((!lastTarget || targetAngle < lastTargetAngle))
+						{
+							lastTarget = target;
+							target = checkTarget;
+						}
+						//console.printf("%s %f", checkTarget.gettag(), abs(master.AngleTo(checkTarget) - master.angle));
+					}
+					//console.printf("%f %f", master.angleto(target), mAngle);
+					if(target) console.printf(target.gettag());
+					if(target && target.CountInv("BDP_FreezerBotDebuff") > 5) target = null;
+					else if(target) return resolvestate("Missile");
+			//}
+			A_SpawnItemEx("BlueFlareMedium", zofs:1);
+			A_SpawnItemEx("MiniCryoSmoke1", 0, 0, 1, random(10, 30)*0.1, 0, random(0, -10)*0.3, random(-1,-360));
+			A_SpawnItemEx("FreezerTrailSparksSmall", 0, 0, 1, random(10, 30)*0.1, 0, random(0, -10)*0.3, random(-1,-360));
+			angle = master.angle + 15;
+			return resolvestate(null);
 		}
-		Goto See;
+		Loop;
+	FireDone:
+		TNT1 A 0
+		{
+			A_StartSound("IceEnd", 1);
+			target = null;
+		}
+		Goto Idle;
 	Missile:
 		FZB1 A 4 BRIGHT
 		{
 			A_FaceTarget();
 			A_SpawnItem ("BlueFlare", 0, 24);
-			A_Stop();
+			A_StartSound("IceLoop", 1, CHANF_LOOPING, 1);
 		}
 		FZB1 E 4 BRIGHT A_SpawnItem ("BlueFlare", 0, 24);
 	ReFire:
-		TNT1 A 0
+		FZB1 FFEE 2 BRIGHT
 		{
-			A_Playsound ("FRZFIRE");
-			A_CustomMissile ("CryoShotBot", 17, 0, 0, 0) ;
+			A_FaceTarget();
+			A_SpawnItem ("BlueFlareMEdium", 0, 24);
+			//replace this with a better effect later
+			A_CustomRailgun(3, 0, "", "", RGF_SILENT|RGF_CENTERZ|RGF_NOPIERCING, 1, pufftype:"BDP_FreezerBotPuff", spawnclass:"BDP_FreezerBotTracer", spawnofs_z:GetBobOffset(), veleffect:0);
+			if(target) console.printf("%d", target.countinv("BDP_FreezerBotDebuff"));
 		}
-		FZB1 FFAA 2 BRIGHT A_SpawnItem ("BlueFlareMEdium", 0, 24);
 		TNT1 A 0
 		{
 			A_SpawnItemEx("MiniCryoSmoke1", 0, 0, -5, random(10, 30)*0.1, 0, random(0, -10)*0.2, random(-1,-360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION);
 			A_SpawnItemEx("FreezerTrailSparksSmall", 0, 0, -5, random(10, 30)*0.1, 0, random(0, -10)*0.2, random(-1,-360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION);
 		}
-		TNT1 A 0 A_MonsterRefire(128, "See");
+		TNT1 A 0
+		{
+			magazine--;
+			FLineTraceData LOS;
+			if(target) LineTrace(AngleTo(target), 512, PitchTo(target), data:LOS);
+			if(magazine < 1) return findstate("Reload");
+			if(!target || Distance3D(target) > 512 || !LOS.HitActor || LOS.HitActor && LOS.HitActor != target || !master.CheckSight(target) || target.health < 1 || target.CountInv("BDP_FreezerBotDebuff") >= 10)
+			{
+				return findstate("FireDone");
+			}
+			return findstate(null);
+		}
 		Goto ReFire;
+	Reload:
+		TNT1 A 0
+		{
+			A_StartSound("IceEnd", 1);
+			A_StartSound("RAILRIP", 2);
+			target = null;
+		}
+		FZB1 D 35;
+		FZB1 D 35 A_StartSound("RAILMAG2", 2);
+		TNT1 A 0
+		{
+			magazine = MAG_SIZE;
+			A_StartSound("RAILINSR", 2);
+		}
+		FZB1 CBA 5;
+		Goto Idle;
 	Pain:
 		TNT1 AAA 0 A_CustomMissile ("SoulTrails", 12, 0, random (0, 360), 2, random (0, 160));
 		FZB1 A 3 BRIGHT;
@@ -217,7 +319,7 @@ class FreezerBot : BDP_Friend
 		Goto Avoid;
 		TNT1 AAA 0 A_CustomMissile ("SoulTrails", 12, 0, random (0, 360), 2, random (0, 160));
 		FZB1 A 1 BRIGHT A_Pain();
-		Goto See;
+		Goto Idle;
 	Avoid:
 		NULL A 0 A_FaceTarget();
 		FZB1 A 6 A_FastChase();
@@ -276,64 +378,171 @@ class FreezerBot : BDP_Friend
 	}
 }
 
-class FreezerBotPathfinder : Actor
+class BDP_LiquidNitrogen : Actor
 {
 	Default
 	{
-		Radius 32;
-		Height 56;
-		Speed 20;
-		Health 4000;
-		PainChance 255;
-		MaxTargetRange 150;
-		Monster;
-		DamageFactor "SpawnMarine", 8000.0;
-		MaxDropOffHeight 1200;
-		MaxStepHeight 1200;
-		MissileChanceMult 0.0625;
-		-COUNTKILL;
-		+NOTARGET;
-		+THRUACTORS;
-		+DONTSPLASH;
-		-SHOOTABLE;
-		-FRIENDLY;
-		+NOCLIP;
-		+LOOKALLAROUND;
-		+NOINFIGHTING;
+		Projectile;
+		DamageFunction 1;
+		Damagetype "Ice";
+		Speed 15;
+		-RANDOMIZE
+	}
+
+	override int DoSpecialDamage(Actor victim, int damage, Name damagetype)
+	{
+		if(victim.speed > victim.default.speed / 2.0) victim.speed *= 0.9;
+		if(victim.missilechancemult < victim.default.missilechancemult * 2.0) victim.missilechancemult *= 1.1;
+		//reaction time needs enemy-side support i think
+		return damage;
+	}
+	
+	States
+	{
+	Spawn:
+		NBL1 ABCDEF 1;
+		Loop;
+	Death:
+		TNT1 A 0;
+		Stop;
+	}
+}
+
+class BDP_FreezerBotPuff : Actor
+{
+	Default
+	{
+		Damagetype "Ice";
+		RenderStyle "Add";
+		Alpha 0.9;
+		Decal "IceScorchSmallest";
+		+PUFFONACTORS
+		+ALWAYSPUFF
+		+FORCEDECAL
+		+BLOODLESSIMPACT
+		+PAINLESS
+		+NODAMAGETHRUST
+	}
+	
+	override int DoSpecialDamage(Actor victim, int damage, Name damagetype)
+	{
+		victim.GiveInventory("BDP_FreezerBotDebuff", 1);
+		return damage;
+	}
+	
+	States
+	{
+	Spawn:
+	Melee:
+		TNT1 A 0 NoDelay
+		{
+			for(int i = 0; i < 3; i++) A_SpawnItemEx("MiniCryoSmoke1", 0, 0, 0, random(10, 30)*0.1, 0, random(0, 10)*0.1, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION);
+			for(int i = 0; i < 2; i++) A_SpawnItemEx("FreezerTrailSparksSmall", random(5,-5), 0, random(5,-5), random(10, 30)*0.04, 0, random(0, 10)*0.04, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION,64);
+			A_SpawnItemEx("MiniCryoSmoke1", 0, 0, 0, random(10, 30)*0.04, 0, random(0, 10)*0.04, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION,64);
+			A_SpawnItemEx ("IceShardsSpawner");
+		}
+		Stop;
+	}
+}
+
+class BDP_FreezerBotDebuff : Inventory
+{
+	Default
+	{
+		Inventory.MaxAmount 10;
+	}
+	
+	override void DoEffect()
+	{
+		Super.DoEffect();
+		double defspeed = owner.default.speed;
+		double amt = owner.CountInv("BDP_FreezerBotDebuff");
+		for(int i = 0; i < amt; i++) owner.A_SpawnItemEx("FreezerTrailSparksSmall", random(owner.radius, -owner.radius), random(owner.radius, -owner.radius), random(0, owner.height), 0, 0, 0, 0, 128, 0);
+		if(amt > 1)
+		{
+			owner.A_SetSpeed(clamp(defspeed * (1.0 - amt * 0.1), defspeed / 2.0, defspeed));
+		}
+		else
+		{
+			owner.A_SetSpeed(defspeed);
+		}
+		//console.printf("%d %.2f %.2f", amt, owner.speed, defspeed);
+		if(GetAge() > 0 && GetAge() % 35 == 0) owner.TakeInventory("BDP_FreezerBotDebuff", 1);
+	}
+}
+
+class BDP_FreezerBotTracer : Actor
+{
+	Default
+	{
+		Radius 0;
+		Height 0;
+		RenderStyle "Add";
+		Scale 0.05;
+		Alpha 0.9;
+		+NOINTERACTION
+		+BRIGHT
+		+FORCEXYBILLBOARD
 	}
 	States
 	{
 	Spawn:
-	Pain:
-	See:
-		TNT1 A 0 A_ChangeFlag("FRIENDLY", 0);
-		TNT1 A 0 A_ChangeFlag("NOCLIP", 1);
-		//TNT1 A 0 Thing_ChangeTID(0,98)
-		//TNT1 A 0 Thing_Hate(98, 0, 0)
-		TNT1 A 0;
-		TNT1 A 0 A_GiveInventory("TargetIsAMarine", 1);
-		TNT1 AAAAA 1 A_Chase();
-		//TNT1 A 0 Thing_Hate(98, 0, 0)
-		TNT1 A 0;
-		TNT1 A 0 A_GiveInventory("TargetIsAMarine", 1);
-		TNT1 A 1 A_FaceTarget();
-		Loop;
-
-	Missile:
-		TNT1 A 0;
-		TNT1 A 0 A_ChangeFlag("NOCLIP", 0);
-		TNT1 A 0 A_Recoil(-4);
-		TNT1 A 1;
-		TNT1 A 0 A_JumpIf(vel.x == 0, "CheckAgain");
-	SpawnMarine:	
-		TNT1 A 0 A_Scream();
-		TNT1 A 0 A_NoBlocking();
-		TNT1 A 0 A_SpawnItem("CryoSmoke");
-		TNT1 A 0 A_SpawnItemEx("FreezerBot",0,0,0,0,0,0,0,SXF_NOCHECKPOSITION,0);
-		Stop;
-	CheckAgain:
-		TNT1 A 0;
-		TNT1 A 0 A_JumpIF(vel.y == 0, "See");
-		Goto SpawnMarine;
+		L2NB A 3 NoDelay
+		{
+			//if(random(0, 10) == 0) A_SpawnItemEx("FreezerTrailSparksSmall", random(3,-3), 0, random(3,-3), 0, 0, 0, 0, 128, 0);
+		}
+		STOP;
 	}
 }
+
+/*class BDP_FreezerBotProjectile : FastProjectile
+{
+	Default
+	{
+		Radius 4;
+		Height 8;
+		Speed 125;
+		DamageFunction 1;
+		Damagetype "Ice";
+		Projectile;
+		RenderStyle "Add";
+		Alpha 0.9;
+		DeathSound "weapons/cryobowhit";
+		MissileType "CryoTrail";
+		MissileHeight 8;
+		Decal "IceScorchSmall";
+		Species "Marines";
+		+FORCERADIUSDMG
+		+NODAMAGETHRUST
+		+NOEXTREMEDEATH
+		+FORCEXYBILLBOARD
+		+THRUSPECIES
+		+MTHRUSPECIES
+		+PAINLESS
+	}
+	
+	override int DoSpecialDamage(Actor victim, int damage, Name damagetype)
+	{
+		if(victim.speed > victim.default.speed / 2.0) victim.speed *= 0.9;
+		if(victim.missilechancemult < victim.default.missilechancemult * 2.0) victim.missilechancemult *= 1.1;
+		return damage;
+	}
+	
+	States
+	{
+	Spawn:
+		BSHT A 0 Bright A_SpawnItemEx("FreezerTrailSparksSmall", random(3,-3), 0, random(3,-3), 0, 0, 0, 0, 128, 0);
+		BSHT A 1 Bright A_SpawnItem("PlasmaFlare",0,0);
+		TNT1 A 0 A_CustomMissile("BlueFlareSpawn",0,0,0,0);
+		Loop;
+	Death:
+		BXPL A 0 Bright A_StopSound(CHAN_BODY);
+		BXPL AAA 0 Bright A_SpawnItemEx("MiniCryoSmoke1", 0, 0, 0, random(10, 30)*0.1, 0, random(0, 10)*0.1, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION);
+		BXPL AA 0 Bright A_SpawnItemEx("FreezerTrailSparksSmall", random(5,-5), 0, random(5,-5), random(10, 30)*0.04, 0, random(0, 10)*0.04, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION,64);
+		BXPL A 0 Bright A_SpawnItemEx("MiniCryoSmoke1", 0, 0, 0, random(10, 30)*0.04, 0, random(0, 10)*0.04, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION,64);
+		BXPL A 0 Bright A_SpawnItemEx ("IceShardsSpawner",0,0,0,0,0,0,0,SXF_NOCHECKPOSITION,0);
+		BXPL ABCDEFGH 1 Bright;
+		BXPL IJKLLM 1 Bright A_FadeOut(0.1);
+		Stop;
+	}
+}*/
