@@ -2036,6 +2036,9 @@ Class BDP_Weapon : DoomWeapon abstract//Weapon
 		SBDB A random(10,30);
 		SBDB AAAAAAAAAAAAAAAAAAAAA 1 A_overlayfadeout(0.05); 
 		Stop;
+	InAVehicle:
+		TNT1 A -1 A_ClearOverlays(2, 3);
+		Stop;
 	}
 }
 
