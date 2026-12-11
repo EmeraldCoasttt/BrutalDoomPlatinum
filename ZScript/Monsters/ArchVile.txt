@@ -1,4 +1,4 @@
-class BDP_ArchVile: Archvile Replaces Archvile
+class BDP_ArchVile: BDP_Actor Replaces Archvile
 {
 	Default
 	{
@@ -447,17 +447,37 @@ class BDP_ArchVile: Archvile Replaces Archvile
 		TNT1 A 0 A_ChangeFlag("SOLID", 0);
 		TNT1 A 0 A_SpawnItem("ArchVile");
 		Stop;
-	
 	Death.Ice:
-	Death.Freeze:
-	Death.Frost:
-		TNT1 A 0 A_KillChildren();
-		TNT1 A 0 A_ChangeFlag("SHOOTABLE", 0);
-		TNT1 A 0 A_ChangeFlag("SOLID", 0);
-		TNT1 A 0 A_SpawnItem("BDP_FrozenArchvile");
+		AFZD A 200 A_SetFrozen();
+		AFZD A 2;
+		TNT1 A 0 A_PlaySound("ICEBRK1");
+		AFZD A 50;
+		AFZD B 2;
+		AFZD A 50;
+		AFZD B 2;
+		AFZD A 50;
+		AFZD B 2;
+		AFZD A 25;
+		AFZD B 2;
+		AFZD A 25;
+		AFZD B 2;
+		AFZD A 10;
+		AFZD B 2;
+		AFZD A 10;
+		AFZD B 2;
+		AFZD A 10;
+		AFZD BABABA 2;
+		TNT1 A 0 A_UnsetFrozen();
+		Goto Spawn;
+	Death.Shatter:
+		AFZD C -1
+		{
+			A_Stop();
+			A_NoBlocking();
+			A_StopSound(CHAN_BODY);
+			A_spawnitemex("BDP_FrozenGoreSpawnerRedMedium");
+		}
 		Stop;
-	
-	
 	DeathTeleport:
 		DIAB E 7 BRIGHT;
 		TNT1 A 0 A_stop();

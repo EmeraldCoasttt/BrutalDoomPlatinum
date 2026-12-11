@@ -959,6 +959,11 @@ Class BDP_Actor : Actor abstract {
 		sufferDeath = '';
 	}
 	
+	override void OnRevive()
+	{
+		SetInventory("BDP_IceToken", 0);
+	}
+	
 	States {
 	Loadsprites:
 		LENR A 0;

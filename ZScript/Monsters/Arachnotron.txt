@@ -435,11 +435,35 @@ class BDP_Arachnotron : BDP_Actor replaces Arachnotron
 		TNT1 A 0 A_SpawnItem ("XDeadSpider", 1);
 		Goto XBurns;
 	Death.Ice:
-	Death.Freeze:
-	Death.Frost:
-		TNT1 A 0 A_ChangeFlag("SHOOTABLE", 0);
-		TNT1 A 0 A_ChangeFlag("SOLID", 0);
-		TNT1 A 0 A_SpawnItem("BDP_FrozenArachnotron");
+		TFZD A 300 A_SetFrozen();
+		TFZD A 2;
+		TNT1 A 0 A_PlaySound("ICEBRK1");
+		TFZD A 50;
+		TFZD B 2;
+		TFZD A 50;
+		TFZD B 2;
+		TFZD A 50;
+		TFZD B 2;
+		TFZD A 25;
+		TFZD B 2;
+		TFZD A 25;
+		TFZD B 2;
+		TFZD A 10;
+		TFZD B 2;
+		TFZD A 10;
+		TFZD B 2;
+		TFZD A 10;
+		TFZD BABABA 2;
+		TNT1 A 0 A_UnsetFrozen();
+		Goto Spawn;
+	Death.Shatter:
+		TFZD C -1
+		{
+			A_Stop();
+			A_NoBlocking();
+			A_StopSound(CHAN_BODY);
+			A_spawnitemex("BDP_FrozenGoreSpawnerRedMedium");
+		}
 		Stop;
 	Death.Massacre:
 		Goto Death;

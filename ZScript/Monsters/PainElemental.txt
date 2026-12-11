@@ -1,4 +1,4 @@
-class BDP_PainElemental : Actor replaces PainElemental
+class BDP_PainElemental : BDP_Actor replaces PainElemental
 {
 	Default
 	{
@@ -141,11 +141,38 @@ class BDP_PainElemental : Actor replaces PainElemental
 		TNT1 A 0 A_SpawnItem("PainElemental");
 		Stop;
 	Death.Ice:
-	Death.Freeze:
-	Death.Frost:
-		TNT1 A 0 A_ChangeFlag("SHOOTABLE", 0);
-		TNT1 A 0 A_ChangeFlag("SOLID", 0);
-		TNT1 A 0 A_SpawnItem("BDP_FrozenPainElemental");
+		EFZD A 200 A_SetFrozen();
+		EFZD A 2;
+		TNT1 A 0 A_PlaySound("ICEBRK1");
+		EFZD A 50;
+		EFZD B 2;
+		EFZD A 50;
+		EFZD B 2;
+		EFZD A 50;
+		EFZD B 2;
+		EFZD A 25;
+		EFZD B 2;
+		EFZD A 25;
+		EFZD B 2;
+		EFZD A 10;
+		EFZD B 2;
+		EFZD A 10;
+		EFZD B 2;
+		EFZD A 10;
+		EFZD BABABA 2;
+		TNT1 A 0 A_UnsetFrozen();
+		Goto Spawn;
+	Death.Shatter:
+		TNT1 A -1
+		{
+			A_Stop();
+			A_NoBlocking();
+			A_StopSound(CHAN_BODY);
+			A_spawnitemex("BDP_FrozenGoreSpawnerRedLarge");
+			A_SpawnItemEx("FreezenadeExplosion", 0, 0, 2.5);
+			A_Explode (220,220);
+			A_PainDie();
+		}
 		Stop;
 	}
 }

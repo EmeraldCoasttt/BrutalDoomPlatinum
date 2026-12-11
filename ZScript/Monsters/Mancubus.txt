@@ -1,4 +1,4 @@
-class BDP_Mancubus : Fatso Replaces Fatso
+class BDP_Mancubus : BDP_Actor Replaces Fatso
 {
 	Default
 	{
@@ -21,9 +21,12 @@ class BDP_Mancubus : Fatso Replaces Fatso
 		Mass 500;
 		Speed 8;
 		FAstSpeed 12;
+		Monster;
 		//DropItem "DemonRunespawner", 3
 		//DropItem "Demonstrengthrune", 5
 		Obituary "%o was incinerated by a Mancubus.";
+		+FLOORCLIP
+		+BOSSDEATH
 		+DONTHARMSPECIES
 		+THRUGHOST
 		DeathHeight 6;
@@ -436,11 +439,35 @@ Pain.Taunt:
 		TNT1 A 0 A_SpawnItem("Fatso");
 		Stop;
 	Death.Ice:
-	Death.Freeze:
-	Death.Frost:
-		TNT1 A 0 A_ChangeFlag("SHOOTABLE", 0);
-		TNT1 A 0 A_ChangeFlag("SOLID", 0);
-		TNT1 A 0 A_SpawnItem("BDP_FrozenMancubus");
+		MFZD A 200 A_SetFrozen();
+		MFZD A 2;
+		TNT1 A 0 A_PlaySound("ICEBRK1");
+		MFZD A 50;
+		MFZD B 2;
+		MFZD A 50;
+		MFZD B 2;
+		MFZD A 50;
+		MFZD B 2;
+		MFZD A 25;
+		MFZD B 2;
+		MFZD A 25;
+		MFZD B 2;
+		MFZD A 10;
+		MFZD B 2;
+		MFZD A 10;
+		MFZD B 2;
+		MFZD A 10;
+		MFZD BABABA 2;
+		TNT1 A 0 A_UnsetFrozen();
+		Goto Spawn;
+	Death.Shatter:
+		MFZD C -1
+		{
+			A_Stop();
+			A_NoBlocking();
+			A_StopSound(CHAN_BODY);
+			A_spawnitemex("BDP_FrozenGoreSpawnerRedLarge");
+		}
 		Stop;
 	Death.Massacre:
 		Goto Death;
