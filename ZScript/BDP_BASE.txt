@@ -949,6 +949,7 @@ Class BDP_Actor : Actor abstract {
 			bCOUNTKILL = false;
 			bSHOOTABLE = true;
 		}
+		A_StartSound("bdp/monsterfreeze", 0);
 	}
 	
 	void A_UnsetFrozen()

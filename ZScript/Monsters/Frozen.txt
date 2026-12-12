@@ -352,7 +352,7 @@ class UnFrozenGoreSpawnerSmall : Actor
 	{
 	Spawn:
 		TNT1 A 0;
-		TNT1 A 0 A_PlaySound ("DSBOTTLE");
+		TNT1 A 0 A_PlaySound ("bdp/frozenshatter");
 		BXPL AAAA 0 Bright A_SpawnItemEx("CryoSmoke", 0, 0, 0, random(10, 30)*0.1, 0, random(0, 10)*0.1, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION);
 		BXPL AAAA 0 Bright A_SpawnItemEx("CryoSmoke", 0, 0, 0, random(10, 30)*0.1, 0, random(0, 10)*0.1, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION);
 		BXPL AA 0 Bright A_SpawnItemEx("CryoSmoke3", 0, 0, 0, random(10, 30), 0, random(0, 10), random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION,64);
@@ -377,7 +377,7 @@ class UnFrozenGoreSpawnerMedium : Actor
 	{
 	Spawn:
 		TNT1 A 0;
-		TNT1 A 0 A_PlaySound ("DSBOTTLE");
+		TNT1 A 0 A_PlaySound ("bdp/frozenshatter");
 		BXPL AAAA 0 Bright A_SpawnItemEx("CryoSmoke", 0, 0, 0, random(10, 30)*0.1, 0, random(0, 10)*0.1, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION);
 		BXPL AAAA 0 Bright A_SpawnItemEx("CryoSmoke", 0, 0, 0, random(10, 30)*0.1, 0, random(0, 10)*0.1, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION);
 		BXPL AA 0 Bright A_SpawnItemEx("CryoSmoke3", 0, 0, 0, random(10, 30), 0, random(0, 10), random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION,64);
@@ -402,7 +402,7 @@ class UnFrozenGoreSpawnerXL : Actor
 	{
 	Spawn:
 		TNT1 A 0;
-		TNT1 A 0 A_PlaySound ("DSBOTTLE");
+		TNT1 A 0 A_PlaySound ("bdp/frozenshatter");
 		BXPL AAAA 0 Bright A_SpawnItemEx("CryoSmoke", 0, 0, 0, random(10, 30)*0.1, 0, random(0, 10)*0.1, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION);
 		BXPL AAAA 0 Bright A_SpawnItemEx("CryoSmoke", 0, 0, 0, random(10, 30)*0.1, 0, random(0, 10)*0.1, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION);
 		BXPL AA 0 Bright A_SpawnItemEx("CryoSmoke3", 0, 0, 0, random(10, 30), 0, random(0, 10), random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION,64);
@@ -427,7 +427,7 @@ class BDP_FrozenGoreSpawnerXS : Actor
 	{
 	Spawn:
 		TNT1 A 0;
-		TNT1 A 0 A_PlaySound ("DSBOTTLE");
+		TNT1 A 0 A_PlaySound ("bdp/frozenshatter");
 		BXPL AAAAA 0 Bright A_SpawnItemEx("CryoSmoke", 0, 0, 0, random(10, 30)*0.1, 0, random(0, 10)*0.1, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION);
 		BXPL AAAAA 0 Bright A_SpawnItemEx("CryoSmoke", 0, 0, 0, random(10, 30)*0.1, 0, random(0, 10)*0.1, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION);
 		BXPL AAA 0 Bright A_SpawnItemEx("CryoSmoke3", 0, 0, 0, random(10, 30), 0, random(0, 10), random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION,64);
@@ -453,7 +453,7 @@ class BDP_FrozenGoreSpawnerMedium : Actor
 	{
 		Spawn:
 		TNT1 A 0;
-		TNT1 A 0 A_PlaySound ("DSBOTTLE");
+		TNT1 A 0 A_PlaySound ("bdp/frozenshatter");
 		BXPL AAAAAAAAAAA 0 Bright A_SpawnItemEx("CryoSmoke", 0, 0, 0, random(10, 30)*0.1, 0, random(0, 10)*0.1, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION);
 		BXPL AAAAAAAAAAA 0 Bright A_SpawnItemEx("CryoSmoke", 0, 0, 0, random(10, 30)*0.1, 0, random(0, 10)*0.1, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION);
 		BXPL AAAAA 0 Bright A_SpawnItemEx("CryoSmoke3", 0, 0, 0, random(10, 30), 0, random(0, 10), random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION,64);
@@ -479,7 +479,7 @@ class BDP_FrozenGoreSpawnerRedSmall : Actor
 	{
 	Spawn:
 		TNT1 A 0;
-		TNT1 A 0 A_PlaySound ("DSBOTTLE");
+		TNT1 A 0 A_PlaySound ("bdp/frozenshatter");
 		BXPL AAAAAAAAAAA 0 Bright A_SpawnItemEx("CryoSmoke", 0, 0, 0, random(10, 30)*0.1, 0, random(0, 10)*0.1, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION);
 		BXPL AAAAAAAAAAA 0 Bright A_SpawnItemEx("CryoSmoke", 0, 0, 0, random(10, 30)*0.1, 0, random(0, 10)*0.1, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION);
 		BXPL AAAAA 0 Bright A_SpawnItemEx("CryoSmoke3", 0, 0, 0, random(10, 30), 0, random(0, 10), random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION,64);
@@ -504,7 +504,7 @@ class BDP_FrozenGoreSpawnerRedMedium : Actor
 	{
 	Spawn:
 		TNT1 A 0;
-		TNT1 A 0 A_PlaySound ("DSBOTTLE");
+		TNT1 A 0 A_PlaySound ("bdp/frozenshatter");
 		BXPL AAAAAAAAAAA 0 Bright A_SpawnItemEx("CryoSmoke", 0, 0, 0, random(10, 30)*0.1, 0, random(0, 10)*0.1, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION);
 		BXPL AAAAAAAAAAA 0 Bright A_SpawnItemEx("CryoSmoke", 0, 0, 0, random(10, 30)*0.1, 0, random(0, 10)*0.1, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION);
 		BXPL AAAAA 0 Bright A_SpawnItemEx("CryoSmoke3", 0, 0, 0, random(10, 30), 0, random(0, 10), random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION,64);
@@ -530,7 +530,7 @@ class BDP_FrozenGoreSpawnerRedMediumNoGuts : Actor
 	{
 	Spawn:
 		TNT1 A 0;
-		TNT1 A 0 A_PlaySound ("DSBOTTLE");
+		TNT1 A 0 A_PlaySound ("bdp/frozenshatter");
 		BXPL AAAAAAAAAAA 0 Bright A_SpawnItemEx("CryoSmoke", 0, 0, 0, random(10, 30)*0.1, 0, random(0, 10)*0.1, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION);
 		BXPL AAAAAAAAAAA 0 Bright A_SpawnItemEx("CryoSmoke", 0, 0, 0, random(10, 30)*0.1, 0, random(0, 10)*0.1, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION);
 		BXPL AAAAA 0 Bright A_SpawnItemEx("CryoSmoke3", 0, 0, 0, random(10, 30), 0, random(0, 10), random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION,64);
@@ -556,7 +556,7 @@ class BDP_FrozenGoreSpawnerRedLarge : Actor
 	{
 	Spawn:
 		TNT1 A 0;
-		TNT1 A 0 A_PlaySound ("DSBOTTLE");
+		TNT1 A 0 A_PlaySound ("bdp/frozenshatter");
 		BXPL AAAAAAAAAAA 0 Bright A_SpawnItemEx("CryoSmoke", 0, 0, 0, random(10, 30)*0.1, 0, random(0, 10)*0.1, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION);
 		BXPL AAAAAAAAAAA 0 Bright A_SpawnItemEx("CryoSmoke", 0, 0, 0, random(10, 30)*0.1, 0, random(0, 10)*0.1, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION);
 		BXPL AAAAA 0 Bright A_SpawnItemEx("CryoSmoke3", 0, 0, 0, random(10, 30), 0, random(0, 10), random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION,64);
@@ -582,7 +582,7 @@ class BDP_FrozenGoreSpawnerRedXL : Actor
 	{
 	Spawn:
 		TNT1 A 0;
-		TNT1 A 0 A_PlaySound ("DSBOTTLE");
+		TNT1 A 0 A_PlaySound ("bdp/frozenshatter");
 		TNT1 A 0 A_SpawnItemEx("FreezenadeExplosion", 0, 0 ,2.5);
 		TNT1 A 0 A_SpawnItemEx("FreezenadeExplosion", 0, 0 ,2.5);
 		BXPL AAAAAAAAAAA 0 Bright A_SpawnItemEx("CryoSmoke", 0, 0, 0, random(10, 30)*0.1, 0, random(0, 10)*0.1, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION);
@@ -610,7 +610,7 @@ class BDP_FrozenGoreSpawnerGreenMedium : Actor
 	{
 	Spawn:
 		TNT1 A 0;
-		TNT1 A 0 A_PlaySound ("DSBOTTLE");
+		TNT1 A 0 A_PlaySound ("bdp/frozenshatter");
 		BXPL AAAAAAAAAAA 0 Bright A_SpawnItemEx("CryoSmoke", 0, 0, 0, random(10, 30)*0.1, 0, random(0, 10)*0.1, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION);
 		BXPL AAAAAAAAAAA 0 Bright A_SpawnItemEx("CryoSmoke", 0, 0, 0, random(10, 30)*0.1, 0, random(0, 10)*0.1, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION);
 		BXPL AAAAA 0 Bright A_SpawnItemEx("CryoSmoke3", 0, 0, 0, random(10, 30), 0, random(0, 10), random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION,64);

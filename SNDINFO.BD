@@ -1349,3 +1349,7 @@ BDP/Weapon/Hammer/Select "SOUNDS/COMBAT/WEAPONS/Slot 8/Hammer/Hammer_Select.ogg"
 BDP/Weapon/Hammer/Portal evilbas1
 BDP/Weapon/Hammer/Portal/Die evilbas2
 
+bdp/monsterfreeze "SOUNDS/COMBAT/WEAPONS/Slot 6/FREEZER/EnemyFreeze.ogg"
+$random bdp/frozenshatter { bdp/frozenshatter/1 bdp/frozenshatter/2 }
+bdp/frozenshatter/1 "SOUNDS/COMBAT/WEAPONS/Slot 6/FREEZER/EnemyShatter1.ogg"
+bdp/frozenshatter/2 "SOUNDS/COMBAT/WEAPONS/Slot 6/FREEZER/EnemyShatter2.ogg"
