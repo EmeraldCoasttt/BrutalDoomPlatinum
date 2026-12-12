@@ -289,9 +289,21 @@ CLASS BDP_BattleRifle : BDP_Weapon
 			TNT1 A 0 {invoker.burstcount = 0;}
 			TNT1 A 0 A_SemiRefire("FireAim");
 			Goto Aim;
-		Spawn:
-			BR45 A -1;
-			LOOP;
+	Spawn:
+		BR45 A 0 NoDelay A_Jump(256, "Spawn1", "Spawn2", "Spawn3");
+		Loop;
+	Spawn1:
+		BR4P B 1 A_JumpIfInventory("AmmoTaken", 1, "SpawnNoAmmo");
+		Loop;
+	Spawn2:
+		BR4P C 1 A_JumpIfInventory("AmmoTaken", 1, "SpawnNoAmmo");
+		Loop;
+	Spawn3:
+		BR4P D 1 A_JumpIfInventory("AmmoTaken", 1, "SpawnNoAmmo");
+		Loop;
+	SpawnNoAmmo:
+		BR45 A -1;
+		Stop;
 	}
 	
 }
