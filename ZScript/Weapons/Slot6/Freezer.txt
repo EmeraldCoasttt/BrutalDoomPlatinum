@@ -414,15 +414,8 @@ Class IceShotProjectile : Actor
 	States
 	{
 		Spawn:
-		FRPJ ABCABCABCABCABC 1 Bright NoDelay
-		{
-			A_SpawnItemEx("FreezerTrailSparksSmallFewer", random(3,-3), 0, random(3,-3), 0, 0, 0, 0, 128, 0);
-		}
-		FRPJ ABCABCABCABC 1 Bright
-		{
-			A_SpawnItemEx("FreezerTrailSparksSmallFewer", random(3,-3), 0, random(3,-3), 0, 0, 0, 0, 128, 0);
-			A_fadeout(0.1);
-		}
+		FRPJ ABCABCABCABCABCABCABCABCA 1 Bright NoDelay A_SpawnItemEx("FreezerTrailSparksSmallFewer", random(3,-3), 0, random(3,-3), 0, 0, 0, 0, 128, 0);
+		TNT1 A 0 ExplodeMissile();
 		Stop;
 	Death:
 		TNT1 A 0 A_setscale(0.3,0.3);

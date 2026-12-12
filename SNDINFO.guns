@@ -501,6 +501,13 @@ FRBOTTK3 FRBOTTK3
 FRBOTTK4 FRBOTTK4
 FRBOTTK5 FRBOTTK5
 
+$random weapons/cryobowhit { weapons/cryobowhit/1 weapons/cryobowhit/2 weapons/cryobowhit/3 weapons/cryobowhit/4 }
+weapons/cryobowhit/1 "SOUNDS/COMBAT/WEAPONS/Slot 6/FREEZER/FZR_MISSILEDEATH1.ogg"
+weapons/cryobowhit/2 "SOUNDS/COMBAT/WEAPONS/Slot 6/FREEZER/FZR_MISSILEDEATH2.ogg"
+weapons/cryobowhit/3 "SOUNDS/COMBAT/WEAPONS/Slot 6/FREEZER/FZR_MISSILEDEATH3.ogg"
+weapons/cryobowhit/4 "SOUNDS/COMBAT/WEAPONS/Slot 6/FREEZER/FZR_MISSILEDEATH4.ogg"
+
+$limit weapons/cryobowhit 20
 
 Weapons/Unmaker/PlaceTeleporter UNMTP
 Weapons/Unmaker/UseTeleporter UNMTPD
