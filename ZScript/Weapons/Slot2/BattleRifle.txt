@@ -161,7 +161,7 @@ CLASS BDP_BattleRifle : BDP_Weapon
 				A_SetCrosshairDX("BR45Ret",2000);
 				A_HandleScope(3.0, 9.0);
 				A_SetBRSprites("BRE5");
-				A_weaponreadyDX(WRF_ALLOWRELOAD);
+				return A_weaponreadyDX(WRF_ALLOWRELOAD);
 			}
 			LOOP;
 		MuzzleFlash:
