@@ -444,6 +444,8 @@ class NashGoreBloodParticle3 : NashGoreBloodBase
 		+THRUACTORS
 		+ROLLSPRITE
 		+ROLLCENTER
+		-ACTIVATEIMPACT
+		-ACTIVATEPCROSS
 	}
 
 	override void BeginPlay(void)
