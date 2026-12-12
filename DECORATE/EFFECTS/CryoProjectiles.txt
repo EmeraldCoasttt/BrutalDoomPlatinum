@@ -202,8 +202,8 @@ ACTOR CryoTracer : FastProjectile
 	States
 	{
 	Spawn:
-		BSHT A 0 Bright A_SpawnItemEx("FreezerTrailSparksSmall", random(3,-3), 0, random(3,-3), 0, 0, 0, 0, 128, 0) 
-		BSHT A 1 Bright A_SpawnItem("PlasmaFlare",0,0)
+		BSHT A 0 Bright NoDelay A_SpawnItemEx("FreezerTrailSparksSmallFewer", random(3,-3), 0, random(3,-3), 0, 0, 0, 0, 128, 0) 
+		BSHT A 1 Bright A_SpawnItem("CryoFlare",0,0)
 		//TNT1 A 0 A_CustomMissile("BlueFlareSpawn",0,0,0,0)
 		STOP
 	Death:	
