@@ -50,7 +50,7 @@ class BDP_LostSoul : BDP_Actor Replaces LostSoul
 		DamageFactor "Nail", 2.0;
 		RenderStyle "Normal";
 		//bloodcolor none
-		+FLOAT +NOGRAVITY +DONTFALL +NOICEDEATH
+		+FLOAT +NOGRAVITY +DONTFALL
 		+FORCEXYBILLBOARD
 		+dontharmspecies
 		AttackSound "skull/melee";
@@ -224,7 +224,7 @@ class BDP_LostSoul : BDP_Actor Replaces LostSoul
 		TNT1 A 0 A_UnsetFrozen();
 		Goto Spawn;
 	Death.Shatter:
-		KFZD C -1
+		TNT1 A 0
 		{
 			A_Stop();
 			A_NoBlocking();

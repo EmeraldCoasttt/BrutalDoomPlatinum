@@ -945,6 +945,7 @@ Class BDP_Actor : Actor abstract {
 		bNOBLOOD = true;
 		bFLOAT = false;
 		bNOGRAVITY = false;
+		bSKULLFLY = false;
 		if(health < 1)
 		{
 			health = default.health * 0.1;

@@ -366,9 +366,6 @@ class BDP_IceToken : Inventory
 		if(freezeLevel >= monst.health * 0.2)
 		{
 			monst.SetState(monst.FindState("Death.Ice"));
-			monst.bNOBLOOD = true;
-			monst.bNOPAIN = true;
-			monst.sufferDeath = "Shatter";
 			frozen = true;
 		}
 	}

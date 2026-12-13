@@ -54,12 +54,14 @@ extend class BDP_Actor
 	{
 		if(sufferDeath != 'None' && health - ApplyDamageFactor(mod, damage) < 1)
 		{
+			damage = ApplyDamageFactor(mod, damage);
 			mod = sufferDeath;
 			sufferdeath = '';
 			bNOPAIN = default.bNOPAIN;
 		}
-		if(InStateSequence(curState, FindState("Death.Ice", true)) && health - ApplyDamageFactor(mod, damage) * 2 < 1)
+		else if(InStateSequence(curState, FindState("Death.Ice", true)) && health - ApplyDamageFactor(mod, damage) * 2 < 1)
 		{
+			damage = ApplyDamageFactor(mod, damage);
 			mod = 'Shatter';
 			sufferdeath = '';
 		}
