@@ -3,7 +3,7 @@
 // Arachnotron2
 //
 //===========================================================================
-class BDP_AncientArachnotron : Actor
+class BDP_AncientArachnotron : BDP_Actor
 {
 	Default
 	{
@@ -224,6 +224,37 @@ class BDP_AncientArachnotron : Actor
 		ARAC P 5;
 		ARAC ONMLKJ 5;
 		Goto See+1;
+	Death.Ice:
+		FZ4R A 200 A_SetFrozen();
+		FZ4R A 2;
+		TNT1 A 0 A_PlaySound("ICEBRK1");
+		FZ4R A 50;
+		FZ4R B 2;
+		FZ4R A 50;
+		FZ4R B 2;
+		FZ4R A 50;
+		FZ4R B 2;
+		FZ4R A 25;
+		FZ4R B 2;
+		FZ4R A 25;
+		FZ4R B 2;
+		FZ4R A 10;
+		FZ4R B 2;
+		FZ4R A 10;
+		FZ4R B 2;
+		FZ4R A 10;
+		FZ4R BABABA 2;
+		TNT1 A 0 A_UnsetFrozen();
+		Goto Spawn;
+	Death.Shatter:
+		FZ4R C -1
+		{
+			A_Stop();
+			A_NoBlocking();
+			A_StopSound(CHAN_BODY);
+			A_spawnitemex("BDP_FrozenGoreSpawnerRedMedium");
+		}
+		Stop;
 	}
 }
 

@@ -393,7 +393,6 @@ Class IceShotProjectile : Actor
 		Speed 50;
 		Scale 0.75;
 		Bouncefactor 1.0;
-		BounceSound "weapons/cryobowhit";
 		Damagefunction 25;
 		DeathSound "weapons/cryobowhit";
 		Damagetype "Ice";

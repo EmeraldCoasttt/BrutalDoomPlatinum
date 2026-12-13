@@ -940,8 +940,11 @@ Class BDP_Actor : Actor abstract {
 	void A_SetFrozen()
 	{
 		sufferDeath = 'Shatter';
+		bICECORPSE = true;
 		bNOPAIN = true;
 		bNOBLOOD = true;
+		bFLOAT = false;
+		bNOGRAVITY = false;
 		if(health < 1)
 		{
 			health = default.health * 0.1;
@@ -955,8 +958,12 @@ Class BDP_Actor : Actor abstract {
 	void A_UnsetFrozen()
 	{
 		SetInventory("BDP_IceToken", 0);
+		A_StartSound("bdp/unfreeze");
 		bNOBLOOD = default.bNOBLOOD;
 		bNOPAIN = default.bNOPAIN;
+		bFLOAT = default.bFLOAT;
+		bNOGRAVITY = default.bNOGRAVITY;
+		bICECORPSE = false;
 		sufferDeath = '';
 	}
 	
