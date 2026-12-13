@@ -362,7 +362,7 @@ Class BDP_Weapon : DoomWeapon abstract//Weapon
 			if(invoker.mag >= 0 && !(bdp_active_modifiers & Modifier_Gluttony))
 			{
 				if(GiveInventory(invoker.ammotype1, invoker.magConversion.y)) continue;
-				magActor.ammoHeld += invoker.magConversion.y;
+				if(magActor) magActor.ammoHeld += invoker.magConversion.y;
 			}
 		}
 		if(invoker.mag < 0) invoker.mag = 0;
