@@ -661,8 +661,7 @@ FatalityImp:
 		TNT1 A 0 A_SpawnItem("Revenant");
 		Stop;
 	Death.Ice:
-		RFZD A 300 A_SetFrozen();
-		RFZD A 2;
+		RFZD A 200 A_SetFrozen();
 		TNT1 A 0 A_PlaySound("ICEBRK1");
 		RFZD A 50;
 		RFZD B 2;

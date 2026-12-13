@@ -284,19 +284,13 @@ class BDP_Cyberdemon : BDP_Actor Replaces Cyberdemon
 		TNT1 A 0 A_BossDeath();
 		Stop;
 	Death.Ice:
-		CYFZ A 75 A_SetFrozen();
+		CYFZ A 20 A_SetFrozen();
 		TNT1 A 0 A_PlaySound("ICEBRK1");
 		CYFZ A 50;
 		CYFZ B 2;
 		CYFZ A 50;
 		CYFZ B 2;
-		CYFZ A 50;
-		CYFZ B 2;
 		CYFZ A 25;
-		CYFZ B 2;
-		CYFZ A 25;
-		CYFZ B 2;
-		CYFZ A 10;
 		CYFZ B 2;
 		CYFZ A 10;
 		CYFZ B 2;

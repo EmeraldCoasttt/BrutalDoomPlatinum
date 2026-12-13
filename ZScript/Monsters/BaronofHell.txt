@@ -679,8 +679,7 @@ class BDP_BaronOfHell : BDP_Actor Replaces BaronofHell
 		TNT1 A 0 A_SpawnItem("BaronOfHell");
 		Stop;
 	Death.Ice:
-		BFZD A 200 A_SetFrozen();
-		BFZD A 2;
+		BFZD A 20 A_SetFrozen();
 		TNT1 A 0 A_PlaySound("ICEBRK1");
 		BFZD A 50;
 		BFZD B 2;

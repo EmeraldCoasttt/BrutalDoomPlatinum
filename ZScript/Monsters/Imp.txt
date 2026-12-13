@@ -1470,8 +1470,7 @@ class BDP_Imp : BDP_Actor replaces DoomImp
 		TNT1 A 0 A_SpawnItem("ImpFish");
 		Stop;
 	Death.Ice:
-		IFZD A 400 A_SetFrozen();
-		IFZD A 2;
+		IFZD A 250 A_SetFrozen();
 		TNT1 A 0 A_PlaySound("ICEBRK1");
 		IFZD A 50;
 		IFZD B 2;

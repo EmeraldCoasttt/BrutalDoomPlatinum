@@ -693,7 +693,6 @@ class BDP_ChaingunGuy : BDP_BaseZombie Replaces ChaingunGuy
 		Stop;
 	Death.Ice:
 		XFZD A 400 A_SetFrozen();
-		XFZD A 2;
 		TNT1 A 0 A_PlaySound("ICEBRK1");
 		XFZD A 50;
 		XFZD B 2;

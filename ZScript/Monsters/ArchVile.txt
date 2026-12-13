@@ -448,8 +448,7 @@ class BDP_ArchVile: BDP_Actor Replaces Archvile
 		TNT1 A 0 A_SpawnItem("ArchVile");
 		Stop;
 	Death.Ice:
-		AFZD A 200 A_SetFrozen();
-		AFZD A 2;
+		AFZD A 20 A_SetFrozen();
 		TNT1 A 0 A_PlaySound("ICEBRK1");
 		AFZD A 50;
 		AFZD B 2;

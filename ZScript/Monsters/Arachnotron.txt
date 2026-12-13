@@ -435,8 +435,7 @@ class BDP_Arachnotron : BDP_Actor replaces Arachnotron
 		TNT1 A 0 A_SpawnItem ("XDeadSpider", 1);
 		Goto XBurns;
 	Death.Ice:
-		TFZD A 300 A_SetFrozen();
-		TFZD A 2;
+		TFZD A 250 A_SetFrozen();
 		TNT1 A 0 A_PlaySound("ICEBRK1");
 		TFZD A 50;
 		TFZD B 2;

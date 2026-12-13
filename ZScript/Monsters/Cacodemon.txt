@@ -417,8 +417,7 @@ class BDP_Cacodemon : BDP_Actor Replaces Cacodemon
 		TNT1 A 0 A_ChangeFlag("NOPAIN", 0);
 		Goto See;
 	Death.Ice:
-		CFZD A 300 A_SetFrozen();
-		CFZD A 2;
+		CFZD A 250 A_SetFrozen();
 		TNT1 A 0 A_PlaySound("ICEBRK1");
 		CFZD A 50;
 		CFZD B 2;

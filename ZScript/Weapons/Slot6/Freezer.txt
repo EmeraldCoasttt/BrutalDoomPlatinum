@@ -315,6 +315,7 @@ class CryoPuff : Actor
 	
 	override int DoSpecialDamage(Actor victim, int damage, Name damagetype)
 	{
+		if(victim is "BDP_Headshot") victim = victim.tracer;
 		victim.SetInventory("BDP_IceToken", 1);
 		let token = BDP_IceToken(victim.FindInventory("BDP_IceToken"));
 		if(token)
@@ -395,7 +396,7 @@ Class IceShotProjectile : Actor
 		Speed 50;
 		Scale 0.75;
 		Bouncefactor 1.0;
-		Damagefunction 25;
+		Damagefunction 15;
 		DeathSound "weapons/cryobowhit";
 		Damagetype "Ice";
 		RenderStyle 'Add';
@@ -403,11 +404,12 @@ Class IceShotProjectile : Actor
 	
 	override int DoSpecialDamage(Actor victim, int damage, Name damagetype)
 	{
+		if(victim is "BDP_Headshot") victim = victim.tracer;
 		victim.SetInventory("BDP_IceToken", 1);
 		let token = BDP_IceToken(victim.FindInventory("BDP_IceToken"));
 		if(token)
 		{
-			token.AddFreezeLevel(damage * 0.5);
+			token.AddFreezeLevel(damage * 0.2);
 		}
 		return damage;
 	}

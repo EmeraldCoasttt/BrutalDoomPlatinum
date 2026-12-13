@@ -142,7 +142,6 @@ class BDP_PainElemental : BDP_Actor replaces PainElemental
 		Stop;
 	Death.Ice:
 		EFZD A 200 A_SetFrozen();
-		EFZD A 2;
 		TNT1 A 0 A_PlaySound("ICEBRK1");
 		EFZD A 50;
 		EFZD B 2;
