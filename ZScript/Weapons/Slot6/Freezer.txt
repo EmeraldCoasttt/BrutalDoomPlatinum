@@ -303,9 +303,11 @@ class CryoPuff : Actor
 	{
 		Damagetype "Ice";
 		RenderStyle "Add";
-		Alpha 0.9;
+		Scale 0.5;
 		Decal "IceScorchSmallest";
 		+PUFFONACTORS
+		+NOGRAVITY
+		+FORCEXYBILLBOARD
 		+ALWAYSPUFF
 		+forcedecal
 		+bloodlessimpact
@@ -335,8 +337,8 @@ class CryoPuff : Actor
 		BXPL AA 0 Bright A_SpawnItemEx("FreezerTrailSparksSmall", random(5,-5), 0, random(5,-5), random(10, 30)*0.04, 0, random(0, 10)*0.04, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION,64);
 		BXPL A 0 Bright A_SpawnItemEx("MiniCryoSmoke1", 0, 0, 0, random(10, 30)*0.04, 0, random(0, 10)*0.04, random(1,360), SXF_CLIENTSIDE|SXF_NOCHECKPOSITION,64);
 		BXPL A 0 Bright A_SpawnItemEx ("IceShardsSpawner",0,0,0,0,0,0,0,SXF_NOCHECKPOSITION,0);
-		//BXPL ABCDEFGH 1 Bright
-		//BXPL IJKLLM 1 Bright A_FadeOut(0.1)
+		BXPL ABCDEFGH 1 Bright;
+		BXPL IJKLLM 1 Bright A_FadeOut(0.1);
 		Stop;
 	}
 }
