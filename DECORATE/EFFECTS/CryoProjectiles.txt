@@ -5,7 +5,7 @@ ACTOR FreezerBall : FastProjectile
 	Speed 52
 	Damage 0
 	Projectile
-	DamageType "Freeze"
+	DamageType "Ice"
 	RenderStyle Add
 	//Translation "0:255=%[0,0,0]:[0,1,1]"
 	Alpha 0.95
@@ -355,7 +355,7 @@ ACTOR CryoShotWeaker : CryoShot
 	Speed 140
 	Damage (random(5,5))
 	Scale 0.6
-	Damagetype "Freeze"
+	DamageType "Ice"
 	Projectile
 	RenderStyle Add
 	Alpha 0.9

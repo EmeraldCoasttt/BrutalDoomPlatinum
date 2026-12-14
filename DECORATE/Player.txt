@@ -69,7 +69,6 @@ ACTOR BDP_Player : BDP_PlayerPawn Replaces DoomPlayer //PlayerPawn Replaces Doom
 	Player.DamageScreenColor "Blue", 2.0, "Plasma"
 	Player.DamageScreenColor "Blue", 2.0, "Drowning"
 	Player.DamageScreenColor "Cyan", 2.0, "Ice"
-	Player.DamageScreenColor "Cyan", 2.0, "Freeze"
 	Player.DamageScreenColor 39 00 39, 2.0, "BlackHole"
 	States 
 	{

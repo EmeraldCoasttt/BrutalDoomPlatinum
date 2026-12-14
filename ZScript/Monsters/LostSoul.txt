@@ -64,9 +64,7 @@ class BDP_LostSoul : BDP_Actor Replaces LostSoul
 		damagefactor "Shrapnel", 3.0;
 		damagefactor "Explosives", 3.0;
 		damagefactor "shotgun", 1.0;
-		DamageFactor "Freeze",3.0;
 		DamageFactor "Ice",3.0;
-		DamageFactor "Frost",3.0;
 		DamageFactor "Extremepunches",2.0;
 		Tag "Lost Soul";
 		Alpha 1;

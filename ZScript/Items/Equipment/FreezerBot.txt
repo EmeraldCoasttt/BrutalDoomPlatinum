@@ -150,8 +150,6 @@ class FreezerBot : BDP_Friend
 		AttackSound "none";
 		DamageFactor "Cut", 0.1;
 		DamageFactor "Ice", 0.0;
-		DamageFactor "freeze", 0.0;
-		DamageFactor "frost", 0.0;
 		DamageFactor "FriendBullet", 0.0;
 		DamageFactor "Shrapnel", 0.0;
 		DamageFactor "SpawnMarine", 0.0;
