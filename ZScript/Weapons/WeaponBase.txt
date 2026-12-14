@@ -821,8 +821,8 @@ Class BDP_Weapon : DoomWeapon abstract//Weapon
 		if(thonk)
 		{
 			Quat base = Quat.FromAngles(angle,pitch,roll);
-			Quat angl = Quat.AxisAngle((0, 1, 0), offsetangle);
-			Quat ptch = Quat.AxisAngle((0, 0, 1), offsetpitch);
+			Quat angl = Quat.AxisAngle((0, 0, 1), offsetangle);
+			Quat ptch = Quat.AxisAngle((0, 1, 0), offsetpitch);
 			Vector3 dir = base * angl * ptch * (1, 0, 0);
 			double finalAngle = atan2(dir.y, dir.x);
 			double finalPitch = -asin(dir.z);
@@ -850,8 +850,8 @@ Class BDP_Weapon : DoomWeapon abstract//Weapon
 		if (missiletype) 
 		{
 			Quat base = Quat.FromAngles(angle,pitch,roll);
-			Quat angl = Quat.AxisAngle((0, 1, 0), offsetangle);
-			Quat ptch = Quat.AxisAngle((0, 0, 1), offsetpitch);
+			Quat angl = Quat.AxisAngle((0, 0, 1), offsetangle);
+			Quat ptch = Quat.AxisAngle((0, 1, 0), offsetpitch);
 			Vector3 dir = base * angl * ptch * (1, 0, 0);
 			double finalAngle = atan2(dir.y, dir.x);
 			double finalPitch = -asin(dir.z);
