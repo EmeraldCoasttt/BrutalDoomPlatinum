@@ -820,21 +820,21 @@ Class BDP_Weapon : DoomWeapon abstract//Weapon
 		let thonk = Level.SpawnVisualThinker(thinker);
 		if(thonk)
 		{
-			BDPGMQuaternion base = BDPGMQuaternion.createFromAngles(angle,pitch,roll);
-			BDPGMQuaternion angl = BDPGMQuaternion.createFromAngles(offsetangle,0,0);
-			BDPGMQuaternion ptch = BDPGMQuaternion.createFromAngles(0,offsetpitch,0);
-			BDPGMQuaternion rotated = base.multiplyQuat(angl).multiplyQuat(ptch);
-			Vector3 dir;
-			[dir.x, dir.y, dir.z] = rotated.toAngles();
+			Quat base = Quat.FromAngles(angle,pitch,roll);
+			Quat angl = Quat.AxisAngle((0, 1, 0), offsetangle);
+			Quat ptch = Quat.AxisAngle((0, 0, 1), offsetpitch);
+			Vector3 dir = base * angl * ptch * (1, 0, 0);
+			double finalAngle = atan2(dir.y, dir.x);
+			double finalPitch = -asin(dir.z);
 			quat ofsbase = Quat.FromAngles(angle, pitch, roll);
 			Vector3 offset = (offsety, -offsetx, offsetz);
 			Vector3 ppos = ofsbase * offset;
 			Vector3 ofs = level.Vec3Offset(pos, ppos);
 			thonk.pos = ofs;
 			thonk.pos.z += player.mo.height * 0.5 - player.mo.floorclip + player.mo.AttackZOffset*player.crouchFactor - 4 + offsetz; //i want to die
-			invoker.Vel3DFromAngle(speed,dir.x,dir.y);
+			invoker.Vel3DFromAngle(speed,finalAngle,finalPitch);
 			thonk.vel = invoker.vel;
-			invoker.Vel3DFromAngle(clamp(speed/2,0,player.mo.radius),dir.x,dir.y);
+			invoker.Vel3DFromAngle(clamp(speed/2,0,player.mo.radius),finalAngle,finalPitch);
 			thonk.pos += invoker.vel;
 			if(rvel)
 			{
@@ -849,12 +849,12 @@ Class BDP_Weapon : DoomWeapon abstract//Weapon
 		
 		if (missiletype) 
 		{
-			BDPGMQuaternion base = BDPGMQuaternion.createFromAngles(angle,pitch,roll);
-			BDPGMQuaternion angl = BDPGMQuaternion.createFromAngles(offsetangle,0,0);
-			BDPGMQuaternion ptch = BDPGMQuaternion.createFromAngles(0,offsetpitch,0);
-			BDPGMQuaternion rotated = base.multiplyQuat(angl).multiplyQuat(ptch);
-			Vector3 dir;
-			[dir.x, dir.y, dir.z] = rotated.toAngles();
+			Quat base = Quat.FromAngles(angle,pitch,roll);
+			Quat angl = Quat.AxisAngle((0, 1, 0), offsetangle);
+			Quat ptch = Quat.AxisAngle((0, 0, 1), offsetpitch);
+			Vector3 dir = base * angl * ptch * (1, 0, 0);
+			double finalAngle = atan2(dir.y, dir.x);
+			double finalPitch = -asin(dir.z);
 			double baseAngle = self.angle;
 			double basePitch = self.pitch;
 			if(accurateAngles) [baseAngle, basePitch] = AnglePitchCalculator(offsetx, offsetz);
@@ -865,10 +865,10 @@ Class BDP_Weapon : DoomWeapon abstract//Weapon
 			ofs.z += player.viewz - pos.z;
 			// Temporarily adjusts the pitch
 			double saved_player_pitch = pitch;
-			pitch = dir.y;
+			pitch = finalPitch;
 			
 			Actor misl, realmisl;
-			[misl, realmisl] = SpawnPlayerMissile (missiletype, dir.x, 0, 0, 0, t, false, true);
+			[misl, realmisl] = SpawnPlayerMissile (missiletype, finalAngle, 0, 0, 0, t, false, true);
 			pitch = saved_player_pitch;
 			
 			// automatic handling of seeker missiles
