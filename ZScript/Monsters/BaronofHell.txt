@@ -17,7 +17,9 @@ class BDP_BaronOfHell : BDP_Actor Replaces BaronofHell
 		+QUICKTORETALIATE
 		PainChance "Explosive", 255;
 		damagefactor "DontCallTheBaron", 0.0;
+		SeeSound "baron/sight";
 		PainSound "PSXDPN";
+		DeathSound "baron/death";
 		damagefactor "Fatality", 3.0;
 		BloodColor "DarkGreen";
 		Obituary "%o was brutalized by a Baron of Hell.";

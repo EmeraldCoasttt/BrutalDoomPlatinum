@@ -39,7 +39,10 @@ class BDP_HellKnight : BDP_Actor Replaces HellKnight
 		damagefactor "Fatality", 2.0;
 		damagefactor "SSG", 0.5;
 		damagefactor "Avoid", 0.0;
+		SeeSound "knight/sight";
+		ActiveSound "knight/active";
 		PainSound "PSXDPN";
+		DeathSound "knight/death";
 		DeathHeight 0;
 		BurnHeight 0;
 		Height 56;
