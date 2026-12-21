@@ -1,26 +1,27 @@
 [enu eng en default]
 
 
-BDPSAW = "Chainsaw";
-BDPFISTS = "Fists";
-BDPPISTOL = "Pistol";
-BDPSMG = "Submachine Gun";
-BDPREVOLVER = "Revolver";
-BDPSHOTGUN = "Shotgun";
-BDPSSG = "Super Shotgun";
-BDPASG = "Assault Shotgun";
-BDPRIFLE = "Assault Rifle";
-BDPMINIGUN = "Minigun";
-BDPBR = "Battle Rifle";
-BDPFLAMER = "Incinerator";
-BDPROCKET = "Rocket Launcher";
-BDPGRENADE = "Grenade Launcher";
-BDPPLASMA = "Plasma Rifle";
-BDPFREEZER = "Freezer Beam";
-BDPRAILGUN = "Railgun";
-BDPBFG = "BFG 9000";
-BDPCALAMITY = "Calamity Blade";
-BDPUNMAKER = "Unmaker";
+BDPSAW = "\cjChainsaw";
+BDPFISTS = "\cjFists";
+BDPGRABBER = "\cjGrabber";
+BDPPISTOL = "\cqPistol";
+BDPSMG = "\cfSubmachine Gun";
+BDPREVOLVER = "\cqRevolver";
+BDPSHOTGUN = "\caShotgun";
+BDPSSG = "\caSuper Shotgun";
+BDPASG = "\caAssault Shotgun";
+BDPRIFLE = "\cfAssault Rifle";
+BDPMINIGUN = "\cfMinigun";
+BDPBR = "\cqBattle Rifle";
+BDPFLAMER = "\cmIncinerator";
+BDPROCKET = "\cmRocket Launcher";
+BDPGRENADE = "\cmGrenade Launcher";
+BDPPLASMA = "\cdPlasma Rifle";
+BDPFREEZER = "\cdFreezer Beam";
+BDPRAILGUN = "\cdRailgun";
+BDPBFG = "\cdBFG 9000";
+BDPCALAMITY = "\cdCalamity Blade";
+BDPUNMAKER = "\cdUnmaker";
 
 
 

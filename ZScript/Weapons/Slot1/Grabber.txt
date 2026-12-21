@@ -66,7 +66,7 @@ class BDP_Grabber : BDP_Weapon
 		Weapon.SlotPriority 1;
 		Weapon.SelectionOrder 3000;
 		Inventory.PickupSound "BFGREADY";
-		Tag "Grabber";
+		Tag "$BDPGRABBER";
 		Inventory.PickupMessage "Grabber";
 		Inventory.AltHUDIcon "BFUGA0";
 	}

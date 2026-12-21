@@ -14,7 +14,7 @@ class BDP_Unmaker : BDP_Weapon
 		+WEAPON.BFG
 		Inventory.PickupMessage "What the !@#%* is this!? (Slot 7)";
 		Inventory.AltHUDIcon "UNHWA0";
-		Tag "UNMAKER";
+		Tag "$BDPUNMAKER";
 	}
 	States
 	{

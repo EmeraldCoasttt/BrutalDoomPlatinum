@@ -32,7 +32,7 @@ class BDP_Ammo : Ammo
 	
 	override string PickupMessage()
 	{
-		return string.format(StringTable.Localize(pickupMsg).." (+%d)", amount);
+		return string.format(StringTable.Localize(pickupMsg).." \cc(+%d)\c-", amount);
 	}
 }
 
@@ -80,6 +80,10 @@ class BDP_MultiAmmo : Inventory
 	  
 	}
 
+	override string PickupMessage()
+	{
+		return string.format(StringTable.Localize(pickupMsg), ammoamount1, ammoamount2);
+	}
 }
 
 
@@ -91,7 +95,7 @@ class BDP_SmallBulletBox : BDP_MultiAmmo replaces Clip
 		BDP_MultiAmmo.ammotype2 "BDP_Clip2";
 		BDP_MultiAmmo.ammoamount1 10;
 		BDP_MultiAmmo.ammoamount2 30;
-		Inventory.PickupMessage "Picked up a small box of bullets.";
+		Inventory.PickupMessage "Picked up a small \cqbox of bullets.\cc (\cq%d\cc/\cf%d\cc)\c-";
 		Inventory.PickupSound "CLIPICK2";
 	}
 	States
@@ -111,7 +115,7 @@ class BDP_LargeBulletBox : BDP_SmallBulletBox replaces ClipBox
 	{
 		BDP_MultiAmmo.ammoamount1 30;
 		BDP_MultiAmmo.ammoamount2 80;
-		Inventory.PickupMessage "Picked up a large box of bullets.";
+		Inventory.PickupMessage "Picked up a large \cqbox of bullets.\cc (\cq%d\cc/\cf%d\cc)\c-";
 		Inventory.PickupSound "CBOXPICK";
 		
 	}
@@ -135,7 +139,7 @@ class BDP_Clip1 : BDP_Ammo
 {
 	Default
 	{
-		Inventory.PickupMessage "Picked up semi-auto ammo.";
+		Inventory.PickupMessage "Picked up \cqsemi-auto ammo\c-.";
 		Inventory.Amount 15;
 		Inventory.MaxAmount 100;
 		Ammo.BackpackAmount 15;
@@ -206,7 +210,7 @@ class BDP_Clip2 : BDP_Ammo
 	
 	Default
 	{
-		Inventory.PickupMessage "Picked up full-auto ammo.";
+		Inventory.PickupMessage "Picked up \cffull-auto ammo\c-.";
 		Inventory.Amount 30;
 		Inventory.MaxAmount 300;
 		Ammo.BackpackAmount 30;
@@ -253,7 +257,7 @@ class BDP_Shell : BDP_Ammo replaces Shell
 {
 	Default
 	{
-		Inventory.PickupMessage "Picked up some shotgun shells.";
+		Inventory.PickupMessage "Picked up some \cashotgun shells\cl.";
 		Inventory.Amount 4;
 		Inventory.MaxAmount 50;
 		Ammo.BackpackAmount 4;
@@ -278,7 +282,7 @@ class BDP_ShellBox : BDP_Shell replaces ShellBox
 {
 	Default
 	{
-		Inventory.PickupMessage "$GOTSHELLBOX";
+		Inventory.PickupMessage "Picked up a box of \cashotgun shells\cl.";
 		Inventory.Amount 14;
 		Inventory.Pickupsound "SHELPK2";
 	}
@@ -368,7 +372,7 @@ class BDP_RocketAmmo : BDP_Ammo replaces RocketAmmo
 {
 	Default
 	{
-	Inventory.PickupMessage "Picked up some rockets.";
+	Inventory.PickupMessage "Picked up some \cmrockets\c-.";
 	Inventory.Amount 1;
 	Inventory.MaxAmount 50;
 	Ammo.BackpackAmount 1;
@@ -392,7 +396,7 @@ class BDP_RocketBox : BDP_RocketAmmo replaces RocketBox
 {
 	Default
 	{
-	Inventory.PickupMessage "$GOTROCKBOX";
+	Inventory.PickupMessage "Picked up a box of \cmrockets\c-.";
 	Inventory.Amount 3;
 	Inventory.Pickupsound "RCKCLIP2";
 	}
@@ -437,7 +441,7 @@ class BDP_Cell : BDP_Ammo replaces Cell
 {
 	Default
 	{
-		Inventory.PickupMessage "$GOTCELL";
+		Inventory.PickupMessage "Picked up an \cdenergy cell\c-.";
 		Inventory.Amount 20;
 		Inventory.MaxAmount 300;
 		Ammo.BackpackAmount 20;
@@ -471,7 +475,7 @@ class BDP_CellPack : BDP_Cell replaces CellPack
 {
 	Default
 	{
-		Inventory.PickupMessage "$GOTCELLBOX";
+		Inventory.PickupMessage "Picked up an \cdenergy cell pack\c-.";
 		Inventory.Pickupsound "PLAPICK2";
 		Inventory.Amount 100;
 		BDP_Ammo.ScoreAmount 150;
