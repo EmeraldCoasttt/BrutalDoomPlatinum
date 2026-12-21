@@ -55,10 +55,11 @@ class BDP_MultiAmmo : Inventory
 	override bool TryPickup(in out Actor toucher)
 	{
 	  bool success;
-	  Ammo a1 = Ammo(Actor.Spawn(ammotype1, pos));
-	  Ammo a2 = Ammo(Actor.Spawn(ammotype2, pos));
+	  BDP_Ammo a1 = BDP_Ammo(Actor.Spawn(ammotype1, pos));
+	  BDP_Ammo a2 = BDP_Ammo(Actor.Spawn(ammotype2, pos));
 	  if (a1)
 	  {
+		if(toucher.FindInventory("BDP_Backpack") && a1.backpackBoost) ammoamount1 = ceil(ammoamount1 * 1.25);
 		a1.amount = ammoamount1;
 		if (a1.CallTryPickup(toucher))
 		  success = true;
@@ -67,6 +68,7 @@ class BDP_MultiAmmo : Inventory
 	  }
 	  if (a2)
 	  {
+		if(toucher.FindInventory("BDP_Backpack") && a2.backpackBoost) ammoamount2 = ceil(ammoamount2 * 1.25);
 		a2.amount = ammoamount2;
 		if (a2.CallTryPickup(toucher))
 		  success = true;
