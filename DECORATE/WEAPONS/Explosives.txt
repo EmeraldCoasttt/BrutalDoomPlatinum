@@ -1170,13 +1170,12 @@ ACTOR CyberBalls: Rocket2
 	DamageType Extreme
     Gravity 0.00
     Decal "Scorch"
-	Renderstyle Add
     -NOGRAVITY
 	+EXTREMEDEATH
 	+THRUGHOST
 	-THRUSPECIES
 	Species "None"
-	Scale 1.7
+	Scale 1.0
     SeeSound "DSCANFIR"
     //SeeSound "RLANSHOT"
 	DeathSound "Explosion"
@@ -1189,19 +1188,19 @@ ACTOR CyberBalls: Rocket2
 		
 	Spawn1:	
 		TNT1 A 0 A_JumpIf(waterlevel > 1, "SpawnUnderwater")
-	    WYVB A 1 Bright A_SpawnItem("RedFlareSmall22",0,0) 
+	    CYBM A 1 Bright A_SpawnItem("RedFlareSmall22",0,0) 
 		TNT1 A 0 A_CustomMissile ("OldschoolRocketSmokeTrail2", 2, 0, random (160, 210), 2, random (-30, 30))
 		TNT1 A 0 A_JumpIfInventory("lowgraphicsmode", 1, "SpawnCheap")
 		Loop
 		
 	SpawnCheap:
 	    TNT1 A 0
-	    WYVB A 1 Bright A_SpawnItem("RedFlareSmall22",0,0) 
+	    CYBM A 1 Bright A_SpawnItem("RedFlareSmall22",0,0) 
 		Loop	
 	
 	
 	SpawnUnderwater:
-	    WYVB A 1 Bright A_SpawnItem("YellowFlareSmall",0,0) 
+	    CYBM A 1 Bright A_SpawnItem("YellowFlareSmall",0,0) 
         TNT1 A 0 A_CustomMissile ("BUBULZ", 0, 0, random (0, 360), 2, random (0, 180))
 		Goto Spawn1
 	}
@@ -1214,13 +1213,12 @@ Actor cyberballsdown : cyberballs
 -nogravity 
 Speed 0
 Gravity 1.0
-Scale 1.7
 +noclip
 States
 {
 Spawn:
 	TNT1 A 0 
- WYVB FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF 1 Bright 
+ CYBM BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB 1 Bright 
  {
 	A_spawnprojectile ("OldschoolRocketSmokeTrail2", 2, 0, random (160, 210), 2, random (70, 110));
 		If(momz == 0)
