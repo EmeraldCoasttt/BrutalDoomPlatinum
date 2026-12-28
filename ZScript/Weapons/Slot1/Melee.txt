@@ -69,8 +69,13 @@ class BDP_Fist : BDP_Weapon replaces Fist
 		Goto Ready;
 	Sprint:
 		FISA ABCD 1;
-		TNT1 A 1;
-		Wait;
+	SprintLoop:
+		TNT1 A 2;
+		FISS ABCDEFGHI 1;
+		TNT1 A 4;
+		FISS JKLMNOPQR 1;
+		TNT1 A 2;
+		Loop;
 	SprintEnd:
 		FISA DCBA 1;
 		Stop;
