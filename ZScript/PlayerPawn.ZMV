@@ -360,10 +360,12 @@ class BDP_PlayerPawn : PlayerPawn
 	action Actor A_BDPMelee(double range = 200, name projectile = "MeleeAttack", double spawnheight = -7, bool doHitThrust = true)
 	{
 		Actor Victim;
-		
+			let dplr = BDP_PlayerPawn(self);
+			double realAngle = self.angle + dplr.antiRecoil.y;
+			double realPitch = self.pitch + dplr.antiRecoil.x;
 			FLineTraceData lt;
 			double aimz = self.player ? self.player.viewheight : (self.height * 0.5);
-			self.LineTrace(self.angle, range, self.pitch, 0, aimz, data:lt);
+			self.LineTrace(realAngle, range, realPitch, 0, aimz, data:lt);
 			victim = lt.HitActor;
 			int aimCheck = -6;
 			int aimCheckVertical = -6;
@@ -373,13 +375,13 @@ class BDP_PlayerPawn : PlayerPawn
 			while (aimCheckVertical++ < 6 && !victim)
 			{
 				//console.printf("%i",AimCheckVertical);
-				self.LineTrace(self.angle, range, self.pitch  + (aimCheck * 8), 0, aimz, data:lt);
+				self.LineTrace(realAngle, range, realPitch  + (aimCheck * 8), 0, aimz, data:lt);
 				victim = lt.hitActor;
 			}
 		
 			while (aimCheck++ < 6 && !victim)
 			{
-				self.LineTrace(self.angle + (aimCheck * 8), range, self.pitch, 0, aimz, data:lt);
+				self.LineTrace(realAngle + (aimCheck * 8), range, realPitch, 0, aimz, data:lt);
 				victim = lt.hitActor;
 			}
 			
@@ -387,7 +389,7 @@ class BDP_PlayerPawn : PlayerPawn
 		
 			
 		
-		if(victim && victim.bSHOOTABLE && victim.bISMONSTER) 
+		if(victim && victim.bSHOOTABLE && victim.bISMONSTER && !victim.bFRIENDLY)
 		{
 			
 			vector3 victimAngles = level.sphericalCoords(victim.pos, self.pos, (victim.angle, victim.pitch));
@@ -400,11 +402,14 @@ class BDP_PlayerPawn : PlayerPawn
 			if(doHitThrust && victim.bsolid)
 			{
 				self.vel *= 0;
-				self.vel += BDP_Math.VecFromAngles(self.angle, self.pitch, -12);	
+				self.vel += BDP_Math.VecFromAngles(realAngle, realPitch, -12);	
 			}
 						
 		}
-		actor proj = SpawnPlayerMissile(projectile,1e37,0,spawnheight);// A_FireProjectile(projectile, 0, 0, 0, spawnheight);
+		double oldPitch = pitch;
+		pitch = realPitch;
+		actor proj = SpawnPlayerMissile(projectile,realAngle,0,spawnheight);// A_FireProjectile(projectile, 0, 0, 0, spawnheight);
+		pitch = oldPitch;
 			If(proj && victim && victim.bSHOOTABLE)
 			{
 				proj.setorigin(victim.pos,false);
@@ -417,16 +422,15 @@ class BDP_PlayerPawn : PlayerPawn
 	{
 	//if(A_CheckMeleeRange(skipWalls:true) < range) A_Recoil3D(-20); 
 		FLineTraceData lt;
-			LineTrace(angle, range, pitch, 0, player.viewheight, data:lt);
-			If(lt.hitactor && lt.hitactor.bsolid && lt.hitactor.bismonster)
+			let dplr = BDP_PlayerPawn(self);
+			double realAngle = self.angle + dplr.antiRecoil.y;
+			double realPitch = self.pitch + dplr.antiRecoil.x;
+			LineTrace(realAngle, range, realPitch, 0, player.viewheight, data:lt);
+			If(lt.hitactor && lt.hitactor.bsolid && lt.hitactor.bismonster && !lt.hitactor.bfriendly)
 			{
 				A_face(lt.hitactor,0,0,0,0,FAF_MIDDLE);
 				A_Recoil3D(-speed);
-				
 			}
-		
-		
-		
 	}
 	
 	void StainSprites(string sprite, int layer = 1)
