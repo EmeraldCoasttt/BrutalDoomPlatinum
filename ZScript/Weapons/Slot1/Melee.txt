@@ -890,7 +890,7 @@ CLASS MeleeAttack : Actor
 					Setstatelabel("death");
 				}
 			int backsmackmod;
-			If(victim && absangle(angle,victim.angle) < 90 && victim.bismonster)
+			If(victim && absangle(angle,victim.angle) < 90 && victim.bismonster && !victim.bfriendly)
 			{
 				//Console.printf("Backsmack!");
 				
