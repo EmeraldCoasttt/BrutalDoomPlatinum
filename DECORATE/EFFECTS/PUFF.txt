@@ -249,7 +249,6 @@ ACTOR DirtRicochet: BDP_Ricochet
   {
   Spawn:
 	TNT1 A 0
-	TNT1 A 0 A_PlaySound("BHITDIR")
 	TNT1 A 0 A_Jump(255, "spawn1", "Spawn2", "Spawn3", "Spawn4")
   Spawn1:
 	TNT1 A 0

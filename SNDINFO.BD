@@ -372,17 +372,11 @@ WHIST7 WHIST7
 //$rolloff bulletwhistle 100 200
 //$volume bulletwhistle  0.7
 
-$random BHITDIR {  BHITDIR1 BHITDIR2 BHITDIR3 BHITDIR4 BHITDIR5 world/b1lank}
+$random BHITDIR {  BHITDIR1 BHITDIR2 BHITDIR3 }
 BHITDIR1 BHITDIR1
 BHITDIR2 BHITDIR2
 BHITDIR3 BHITDIR3
-BHITDIR4 BHITDIR4
-BHITDIR5 BHITDIR5
-$limit BHITDIR1 6
-$limit BHITDIR2 6
-$limit BHITDIR3 6
-$limit BHITDIR4 6
-$limit BHITDIR5 6
+$limit BHITDIR 6
 
 $limit world/ricochet1 1
 $limit world/ricochet2 1
