@@ -11,7 +11,7 @@ class BDP_Revolver : BDP_Weapon
 		weapon.selectionorder 3800;
 		Obituary "%o was shot down by %k's revolver.";
 		Inventory.PickupSound "REVDRY";
-		Inventory.Pickupmessage "You got the Revolver! Yee-haw! (slot 2)";
+		Inventory.Pickupmessage "You got the \cqRevolver\c-! Yee-haw!";
 		Tag "$BDPREVOLVER";
 		Inventory.AltHUDIcon "REVGA0";
 		Inventory.MaxAmount 2;

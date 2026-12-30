@@ -12,7 +12,7 @@ class BDP_Unmaker : BDP_Weapon
 		Weapon.AmmoType1 "BDP_Cell";
 		Inventory.PickupSound "BFGREADY";
 		+WEAPON.BFG
-		Inventory.PickupMessage "What the !@#%* is this!? (Slot 7)";
+		Inventory.PickupMessage "What the !@#%%* is this!?";
 		Inventory.AltHUDIcon "UNHWA0";
 		Tag "$BDPUNMAKER";
 	}

@@ -7,7 +7,7 @@ class BDP_CalamityBlade : BDP_Weapon
 	{
 		Height 20;
 		Tag "$BDPCALAMITY";
-		Inventory.PickupMessage "You got the calamity blade!  Hot damn! (Slot 7)";
+		Inventory.PickupMessage "You got the \cdCalamity Blade\c-! Hot damn!";
 		Weapon.SlotNumber 7;
 		Weapon.AmmoType "BDP_Cell";
 		Weapon.AmmoGive 40;

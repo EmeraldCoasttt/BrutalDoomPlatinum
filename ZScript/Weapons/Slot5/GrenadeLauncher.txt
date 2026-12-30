@@ -18,7 +18,7 @@ class BDP_GrenadeLauncher : BDP_Weapon
 		Weapon.SlotNumber 5;
 		Weapon.SlotPriority 2;
 		Weapon.SelectionOrder 2700;
-		Inventory.PickupMessage "You got the Grenade Launcher! (Slot 5)";
+		Inventory.PickupMessage "You got the \cmGrenade Launcher\c-!";
 		+WEAPON.EXPLOSIVE
 		Tag "$BDPGRENADE";
 		Inventory.AltHUDIcon "GLAPA0";

@@ -13,7 +13,7 @@ CLASS BDP_Incinerator : BDP_Weapon
 		BDP_Weapon.OpenBolt true;
 		Inventory.PickupSound "FLMRPUP";
 		+WEAPON.EXPLOSIVE
-		Inventory.PickupMessage "You got the Incinerator! (Slot 5)";
+		Inventory.PickupMessage "You got the \cmIncinerator\c-!";
 		Tag "$BDPFLAMER";
 		Inventory.AltHUDIcon "FLMGA0";
 	}

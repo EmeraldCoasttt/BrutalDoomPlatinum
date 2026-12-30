@@ -8,7 +8,7 @@ class BDP_FreezerBeam : BDP_Weapon
 		BDP_Weapon.OpenBolt true;
 		Obituary "%o was put on ice by %k's Freezer Beam.";
 		Inventory.PickupSound "PLSDRAW";
-		Inventory.Pickupmessage "You got the Freezer Beam! (Slot 6)";
+		Inventory.Pickupmessage "You got the \cdFreezer Beam\c-!";
 		damagetype "Ice";
 		Weapon.SlotNumber 6;
 		Weapon.SlotPriority 1;

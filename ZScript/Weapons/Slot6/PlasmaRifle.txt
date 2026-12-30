@@ -36,7 +36,7 @@ class BDP_PlasmaRifle : BDP_Weapon
 		BDP_Weapon.MagCapacity 40;
 		BDP_Weapon.OpenBolt true;
 		Tag "$BDPPLASMA";
-		Inventory.PickupMessage "You got the Plasma Rifle! (Slot 6)";
+		Inventory.PickupMessage "You got the \cdPlasma Rifle\c-!";
 		inventory.althudicon "PRASA0";
 		inventory.maxamount 2;
 		BDP_Weapon.DualWeapon "BDP_DualPlasmaRifle";

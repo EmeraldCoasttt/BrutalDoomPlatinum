@@ -33,7 +33,7 @@ class BDP_Railgun : BDP_Weapon
 		BDP_Weapon.MagConversion (1,10);
 		Obituary "%o was pierced by %k's Railgun.";
 		Inventory.PickupSound "RAILINSR";
-		Inventory.Pickupmessage "You got the Railgun! (Slot 6)";
+		Inventory.Pickupmessage "You got the \cdRailgun\c-!";
 		DamageType "Railgun";
 		Weapon.SlotNumber 6;
 		Weapon.SlotPriority 2;

@@ -36,7 +36,7 @@ class BDP_AssaultShotgun : BDP_Weapon
 		Obituary "%o was shot down by %k's Assault Shotgun.";
 		AttackSound "None";
 		Inventory.PickupSound "ASGSEL";
-		Inventory.Pickupmessage "You got the Assault Shotgun! (Slot 3)";
+		Inventory.Pickupmessage "You got the \caAssault Shotgun\c-!";
 		Tag "$BDPASG";
 		Inventory.AltHUDIcon "A12PA0";
 	}

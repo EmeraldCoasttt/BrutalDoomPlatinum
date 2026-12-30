@@ -11,7 +11,7 @@ CLASS BDP_BFG9000 : BDP_Weapon
 		Inventory.PickupSound "BFGREADY";
 		+WEAPON.BFG;
 		Tag "$BDPBFG";
-		Inventory.PickupMessage "You got the BFG-9000! Oh, yes. (Slot 7)";
+		Inventory.PickupMessage "You got the \cdBFG-9000\c-! Oh, yes.";
 		Inventory.AltHUDIcon "BFUGA0";
 	}
 	States

@@ -11,7 +11,7 @@ CLASS BDP_SuperShotgun : BDP_Weapon
 		BDP_Weapon.MagCapacity 2;
 		BDP_Weapon.MagConversion (2,2);
 		BDP_Weapon.OpenBolt true;
-		Inventory.PickupMessage "You got the Super Shotgun! (Slot 3)";
+		Inventory.PickupMessage "You got the \caSuper Shotgun\c-!";
 		Obituary "$OB_MPSSHOTGUN";
 		Inventory.PickupSound "CLIPINSS";
 		Tag "$BDPSSG";

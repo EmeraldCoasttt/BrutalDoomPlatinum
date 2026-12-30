@@ -20,7 +20,7 @@ class BDP_Minigun : BDP_Weapon
 		Weapon.AmmoType "BDP_Clip2";
 		Weapon.AmmoGive 60;
 		Inventory.PickupSound "CBOXPKUP";
-		Inventory.PickupMessage "You got the Minigun! (Slot 4)";
+		Inventory.PickupMessage "You got the \cfMinigun\c-!";
 		Obituary "%o was mowed down by %k's Minigun.";
 		Inventory.AltHUDIcon "MGUNA0";
 		Tag "$BDPMINIGUN";

@@ -9,7 +9,7 @@ CLASS BDP_BattleRifle : BDP_Weapon
 	BDP_Weapon.OpenBolt true;
 	Obituary "%o was pierced by %k's Battle Rifle.";
 	Inventory.PickupSound "BR45PICK";
-	Inventory.Pickupmessage "You got the Battle Rifle! (Slot 4)";
+	Inventory.Pickupmessage "You got the \cqBattle Rifle\c-!";
 	Weapon.SlotNumber 2;
 	Weapon.SlotPriority 3;
 	Weapon.SelectionOrder 1550;

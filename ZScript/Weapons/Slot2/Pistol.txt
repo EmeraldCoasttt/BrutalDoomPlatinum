@@ -20,7 +20,7 @@ class BDP_Pistol : BDP_Weapon replaces Pistol
 		weapon.selectionorder 3800;
 		Obituary "%o was shot down by %k's pistol.";
 		Inventory.PickupSound "CLIPIN";
-		Inventory.Pickupmessage "You got the Pistol! (Slot 2)";
+		Inventory.Pickupmessage "You got the \cqPistol\c-!";
 		Tag "$BDPPISTOL";
 		BDP_Weapon.Handedness 1;
 		BDP_Weapon.VoiceActed 0;

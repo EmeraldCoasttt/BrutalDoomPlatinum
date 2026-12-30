@@ -22,7 +22,7 @@ class BDP_Chainsaw : BDP_Weapon
 		+WEAPON.AXEBLOOD
 		+WEAPON.MELEEWEAPON
 		+BDP_Weapon.BLOODSTAIN
-		Inventory.PickupMessage "You got the Chainsaw! Find some meat! (Slot 1)";
+		Inventory.PickupMessage "You got the \cjChainsaw\c-! Find some meat!";
 		Weapon.KickBack 0;
 		Tag "$BDPSAW";
 		Inventory.PickupSound "weapons/chainsaw/draw";

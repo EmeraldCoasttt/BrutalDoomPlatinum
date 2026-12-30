@@ -10,7 +10,7 @@ class BDP_Shotgun : BDP_Weapon
 		Weapon.AmmoGive 8;
 		Weapon.AmmoType "BDP_Shell";
 		BDP_Weapon.MagCapacity 7;
-		Inventory.PickupMessage "You got the Shotgun! (Slot 3)";
+		Inventory.PickupMessage "You got the \caShotgun\c-!";
 		Inventory.PickupSound "weapons/sgpump";
 		Obituary "$OB_MPSHOTGUN";
 		Tag "$BDPSHOTGUN";

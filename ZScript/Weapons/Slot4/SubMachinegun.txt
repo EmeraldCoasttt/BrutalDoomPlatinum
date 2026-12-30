@@ -10,7 +10,7 @@ class BDP_SubmachineGun : BDP_Weapon
 		Weapon.SlotPriority 1;
 		Weapon.SelectionOrder 1800;
 		Inventory.PickupSound "CLIPIN";
-		Inventory.Pickupmessage "You got the Submachine Gun! (Slot 2)";
+		Inventory.Pickupmessage "You got the \cfSubmachine Gun\c-!";
 		Inventory.maxamount 2;
 		Tag "$BDPSMG";
 		Inventory.AltHUDIcon "SMGZA0";

@@ -21,7 +21,7 @@ class BDP_AssaultRifle : BDP_Weapon
 		BDP_Weapon.MagCapacity 30;
 		Obituary "%o was shot down by %k's assault rifle.";
 		Inventory.PickupSound "CLIPIN";
-		Inventory.Pickupmessage "You got the Assault Rifle! (Slot 4)";
+		Inventory.Pickupmessage "You got the \cfAssault Rifle\c-!";
 		Tag "$BDPRIFLE";
 		Inventory.AltHUDIcon "RIFLA0";
 		+BDP_WEAPON.REPLACESMELEE

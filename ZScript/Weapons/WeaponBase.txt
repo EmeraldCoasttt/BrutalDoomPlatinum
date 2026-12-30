@@ -168,6 +168,13 @@ Class BDP_Weapon : DoomWeapon abstract//Weapon
 	+forcexybillboard;
 	}
 	
+	override string PickupMessage()
+	{
+		int a, b, slot;
+		[a, slot, b] = players[consoleplayer].weapons.LocateWeapon(GetClass());
+		return string.format(StringTable.Localize(pickupMsg).." \cc(Slot %d)\c-", slot);
+	}
+	
 	override void beginplay()
 	{
 		mag = magcapacity;
