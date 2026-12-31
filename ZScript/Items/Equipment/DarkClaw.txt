@@ -284,7 +284,7 @@ class MeleeAttackDarkClaw : MeleeAttack
 	{
 		Damagetype "cut";
 		MeleeAttack.BaseDamage 160;
-		decal "BulletChip";
+		decal "DarkClawScratch";
 		+BLOODSPLATTER;
 	}
 	
