@@ -117,5 +117,7 @@ class BDP_MercilessReward : Inventory
 	Default
 	{
 		Inventory.MaxAmount 1;
+		+INVENTORY.UNDROPPABLE
+		+INVENTORY.UNCLEARABLE
 	}
 }

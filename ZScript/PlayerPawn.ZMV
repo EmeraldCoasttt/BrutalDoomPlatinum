@@ -322,13 +322,17 @@ class BDP_PlayerPawn : PlayerPawn
 			if(checkedClass && !checkedClass.IsAbstract()) rewards.push(checkedClass);
 		}
 		int index = random(0, rewards.Size() - 1);
-		GiveInventory(rewards[index], 1);
-		let equip = BDP_Equipment(FindInventory(rewards[index]));
 		if(!ownedEquipment)
 		{
+			GiveInventory(rewards[index], 1);
+			let equip = BDP_Equipment(FindInventory(rewards[index]));
 			ownedEquipment = equip;
 		}
-		A_Print(equip.PickupMessage());
+		else
+		{
+			A_SpawnItemEx(rewards[index]);
+		}
+		A_Print(GetDefaultByType(rewards[index]).PickupMessage());
 		SetInventory("BDP_MercilessReward", 0);
 	}
 	
